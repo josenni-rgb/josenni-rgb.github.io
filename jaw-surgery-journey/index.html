@@ -295,6 +295,187 @@ html.stage-lock[data-open-stage="recovery"] .emergency-only{display:none}
 html.stage-lock[data-open-stage="recovery"] .clinic-call-only{display:inline}
 html.stage-lock .staff-only{display:none!important}
 
+/* After-consult: a linear infographic instead of the locked wheel. */
+html.stage-lock[data-open-stage="consult"] .staff-keep{display:none!important}
+html.stage-lock[data-open-stage="consult"] .mindmap,
+html.stage-lock[data-open-stage="consult"] .hint,
+html.stage-lock[data-open-stage="consult"] .facts,
+html.stage-lock[data-open-stage="consult"] .hero-shot,
+html.stage-lock[data-open-stage="consult"] .glance-title,
+html.stage-lock[data-open-stage="consult"] .glance-list{display:none!important}
+html.stage-lock[data-open-stage="consult"] .jump a[data-lock="stage"]:not([data-stage="consult"]),
+html.stage-lock[data-open-stage="consult"] .jump a[data-stage="pharmacies"]{display:none}
+html.stage-lock[data-open-stage="consult"] .hero{padding:28px 0 8px}
+html.stage-lock[data-open-stage="consult"] .yearish{margin-bottom:12px}
+html.stage-lock[data-open-stage="consult"] h1{font-size:clamp(2.8rem, 13vw, 6.4rem)}
+.consult-story,
+.consult-flow,
+.flow-title,
+.next-now{display:none}
+html.stage-lock[data-open-stage="consult"] .consult-story{display:block;margin:4px 0 6px}
+html.stage-lock[data-open-stage="consult"] .flow-title{display:block}
+html.stage-lock[data-open-stage="consult"] .story-title{
+  border:0;padding:14px 0 10px;margin:8px 0 0;text-align:center;
+}
+.story-title{
+  font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:300;
+  text-align:center;margin:0 0 10px;color:var(--ink-dim);
+}
+.story-strip{
+  list-style:none;padding:0;margin:0;
+  display:grid;gap:0;
+}
+.story-strip li{
+  position:relative;margin:0;padding:8px 0 14px 28px;
+  border-left:1px solid var(--line);
+}
+.story-strip li::before{
+  content:"";position:absolute;left:-5px;top:12px;
+  width:9px;height:9px;border-radius:50%;
+  border:1px solid #fff;background:rgba(22,28,38,.9);z-index:1;
+}
+.story-strip li.now::before{
+  width:11px;height:11px;left:-6px;top:11px;background:#fff;
+}
+.story-strip li:last-child{padding-bottom:2px;border-left-color:transparent}
+.story-strip strong{
+  display:block;font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:300;color:#fff;
+}
+.story-strip span{
+  display:block;font-size:.78rem;color:var(--ink-dim);letter-spacing:.04em;
+}
+@media (min-width:720px){
+  .story-strip{
+    grid-template-columns:repeat(4,1fr);
+    margin:18px 0 8px;padding-top:8px;
+  }
+  .story-strip li{
+    border-left:0;text-align:center;padding:22px 10px 8px;margin:0;
+  }
+  .story-strip li::before{
+    left:50%;top:0;transform:translate(-50%,-50%);
+  }
+  .story-strip li.now::before{left:50%;top:0}
+  .story-strip li:last-child{border-left:0}
+  .story-strip li::after{
+    content:"";position:absolute;left:0;right:0;top:0;
+    height:1px;background:rgba(255,255,255,.55);z-index:0;
+  }
+  .story-strip li:first-child::after{left:50%}
+  .story-strip li:last-child::after{right:50%}
+}
+html.stage-lock[data-open-stage="consult"] .next-now{
+  display:block;
+  margin:0 0 18px;
+  padding:16px 16px 14px;
+  border:1px solid #fff;
+  background:rgba(255,255,255,.1);
+  box-shadow:0 10px 28px rgba(16,20,28,.18);
+}
+.next-now .lbl{color:#fff;margin:0 0 6px}
+.next-now strong{
+  display:block;
+  font-family:var(--font-display);
+  font-weight:300;
+  font-size:clamp(1.45rem, 4.6vw, 2.1rem);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  line-height:.95;
+  color:#fff;
+  margin:0 0 8px;
+}
+.next-now p{margin:0;color:var(--ink)}
+html.stage-lock[data-open-stage="consult"] .consult-flow{
+  display:grid;
+  list-style:none;
+  padding:0;
+  margin:8px 0 4px;
+  gap:12px;
+}
+.consult-flow li{
+  margin:0;
+  padding:16px 14px 14px;
+  border:1px solid var(--line);
+  background:rgba(16,20,28,.22);
+  display:grid;
+  grid-template-columns:44px 1fr;
+  gap:12px 14px;
+  align-items:start;
+}
+.consult-flow .flow-mark{
+  grid-row:1 / span 3;
+  width:44px;height:44px;
+  border-radius:50%;
+  border:1px solid #fff;
+  display:flex;align-items:center;justify-content:center;
+}
+.consult-flow .flow-mark svg{width:22px;height:22px}
+.consult-flow .flow-n{
+  font-family:var(--font-display);
+  font-weight:100;
+  font-size:1.15rem;
+  letter-spacing:.04em;
+  color:#fff;
+}
+.consult-flow .flow-tag{
+  grid-column:2;
+  font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;font-weight:300;
+  color:var(--ink-dim);margin:2px 0 0;
+}
+.consult-flow strong{
+  grid-column:2;
+  display:block;font-weight:600;margin:0;color:#fff;
+}
+.consult-flow .flow-copy{
+  grid-column:2;
+  display:block;color:var(--ink-dim);font-size:.97rem;margin:0;
+}
+.consult-flow li.now{
+  border-color:#fff;
+  background:rgba(255,255,255,.12);
+  box-shadow:0 0 0 1px rgba(255,255,255,.35);
+}
+.consult-flow li.now .flow-mark{background:rgba(255,255,255,.16)}
+.consult-flow li.done{opacity:.88}
+.consult-flow li.done .flow-mark{background:rgba(255,255,255,.08)}
+@media (min-width:800px){
+  html.stage-lock[data-open-stage="consult"] .consult-flow{
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+  }
+  .consult-flow li{
+    grid-template-columns:1fr;
+    text-align:center;
+    padding:20px 14px 18px;
+    position:relative;
+  }
+  .consult-flow .flow-mark{
+    grid-row:auto;
+    margin:0 auto 8px;
+  }
+  .consult-flow .flow-tag,
+  .consult-flow strong,
+  .consult-flow .flow-copy{grid-column:auto}
+  .consult-flow li:not(:last-child)::after{
+    content:"";
+    position:absolute;
+    top:41px;right:-16px;width:16px;height:1px;
+    background:rgba(255,255,255,.7);
+    z-index:1;
+  }
+}
+html.stage-lock[data-open-stage="consult"] .ortho-span{
+  margin:16px 0 12px;
+  border:1px solid var(--line);
+}
+html.stage-lock[data-open-stage="consult"] .ortho-span .cell{
+  text-align:center;
+  padding:18px 12px 16px;
+}
+html.stage-lock[data-open-stage="consult"] .ortho-span .num{font-size:3rem}
+html.stage-lock[data-open-stage="consult"] #consult{margin-top:16px}
+
 @media (min-width:780px){
   .mindmap{max-width:560px;height:560px;margin:8px auto 12px}
   .mindmap-svg{display:block;width:100%;height:100%}
@@ -525,13 +706,18 @@ footer.legal{
   <symbol id="rx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="3.5" width="12" height="17" rx="1"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
   <symbol id="faq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="7.5"/><path d="M9.6 10a2.4 2.4 0 1 1 4 1.6c-.7.7-1.6 1.1-1.6 2.2"/><path d="M12 16.6h.01"/></symbol>
   <symbol id="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><rect x="6" y="11" width="12" height="9" rx="1"/><path d="M8.5 11V8.2a3.5 3.5 0 0 1 7 0V11"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><path d="M8.5 12.2 11 14.6 15.5 9.6"/></symbol>
+  <symbol id="braces" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 8.5c1.2-2.4 4-4 7-4s5.8 1.6 7 4"/><path d="M5 15.5c1.2 2.4 4 4 7 4s5.8-1.6 7-4"/><path d="M6.5 10.5v3M9.5 10v4M12 9.5v5M14.5 10v4M17.5 10.5v3"/><path d="M6 12h12"/></symbol>
+  <symbol id="letter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><rect x="4" y="6" width="16" height="12" rx="1"/><path d="M4.5 7.5 12 13l7.5-5.5"/></symbol>
+  <symbol id="smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><path d="M8.5 14c1.2 1.6 2.7 2.4 3.5 2.4s2.3-.8 3.5-2.4"/><path d="M9 10h.01M15 10h.01"/></symbol>
 </svg>
 
 <header class="hero wrap">
   <p class="kicker">Langley Oral &amp; Maxillofacial Surgery · Dr. Ben Kang</p>
   <h1><span>Your Jaw</span><span>Surgery</span></h1>
   <p class="yearish">Journey</p>
-  <p class="lede">From consult, to UBC Hospital, to recovery at home. Tap a stage on the wheel that matches where you are today.</p>
+  <p class="lede staff-keep">From consult, to UBC Hospital, to recovery at home. Tap a stage on the wheel that matches where you are today.</p>
+  <p class="lede consult-only">You are here · after your consult. One next step: keep going with your orthodontist.</p>
   <p class="print-url">https://josenni-rgb.github.io/jaw-surgery-journey/</p>
   <figure class="shot hero-shot">
     <img src="photos/photo-consult.jpg" width="1280" height="720" alt="A surgeon reviews a jaw model and a 3D scan on a clinic desk at sunset. The person’s face is not shown.">
@@ -684,13 +870,58 @@ footer.legal{
     </section>
   </article>
   <article class="panel" id="consult" data-lock="stage">
-    <p class="lbl">Stage 01</p>
+    <p class="lbl staff-keep">Stage 01</p>
+    <p class="lbl consult-only">You are here</p>
     <h2>After Your Consult</h2>
     <p class="intro staff-keep">You have met Dr. Kang and talked about jaw surgery. Next comes orthodontic treatment, paperwork, and a hospital waitlist. This is the full overview of the path ahead.</p>
     <p class="intro consult-only">You have met Dr. Kang and talked about jaw surgery. Next comes you continuing treatment with your orthodontist.</p>
 
-    <h3>The path at a glance</h3>
-    <ol class="rows">
+    <div class="next-now">
+      <p class="lbl">Your next step</p>
+      <strong>Keep going with your orthodontist</strong>
+      <p>Stay with your orthodontic treatment. When you are getting close, your orthodontist sends a readiness letter. That letter is how this clinic takes the next step.</p>
+    </div>
+
+    <div class="consult-story" aria-labelledby="consult-story-title">
+      <h3 class="story-title" id="consult-story-title">Where you are now</h3>
+      <ol class="story-strip">
+        <li class="done"><strong>Consult</strong><span>Done</span></li>
+        <li class="now"><strong>Orthodontics</strong><span>You are here</span></li>
+        <li><strong>Readiness letter</strong><span>Then</span></li>
+        <li><strong>Keeps going</strong><span>After surgery</span></li>
+      </ol>
+    </div>
+
+    <h3 class="flow-title">The path at a glance</h3>
+    <ol class="consult-flow">
+      <li class="done">
+        <span class="flow-mark" aria-hidden="true"><svg><use href="#check"/></svg></span>
+        <span class="flow-tag">Done</span>
+        <strong>You met Dr. Kang</strong>
+        <span class="flow-copy">You talked about jaw surgery. This consult is complete.</span>
+      </li>
+      <li class="now">
+        <span class="flow-mark" aria-hidden="true"><svg><use href="#braces"/></svg></span>
+        <span class="flow-tag">Now</span>
+        <strong>Keep going with orthodontics</strong>
+        <span class="flow-copy">Pre-surgical orthodontic treatment is usually 6–18 months.</span>
+      </li>
+      <li>
+        <span class="flow-mark" aria-hidden="true"><svg><use href="#letter"/></svg></span>
+        <span class="flow-tag">Then</span>
+        <strong>Readiness letter from your orthodontist</strong>
+        <span class="flow-copy">Sent about 6–7 months before orthodontic treatment is expected to finish. No letter means no next step.</span>
+      </li>
+      <li>
+        <span class="flow-mark" aria-hidden="true"><svg><use href="#smile"/></svg></span>
+        <span class="flow-tag">After surgery</span>
+        <strong>Orthodontics keeps going</strong>
+        <span class="flow-copy">3–6 months after surgery, orthodontic treatment continues to settle the bite.</span>
+      </li>
+    </ol>
+
+    <h3 class="glance-title staff-keep">The path at a glance</h3>
+    <ol class="rows glance-list">
       <li><span class="dot" aria-hidden="true"></span><div><strong>Keep going with orthodontics</strong><span>Pre-surgical orthodontic treatment is usually 6–18 months.</span></div></li>
       <li><span class="dot" aria-hidden="true"></span><div><strong>Readiness letter from your orthodontist</strong><span>Sent about 6–7 months before orthodontic treatment is expected to finish. No letter means no next step.</span></div></li>
       <li class="consult-later"><span class="dot" aria-hidden="true"></span><div><strong>OR Package → UBC Hospital waitlist</strong><span>You fill it in; the clinic faxes it to the hospital. This is how you get on the waitlist.</span></div></li>
@@ -698,7 +929,6 @@ footer.legal{
       <li class="consult-later"><span class="dot" aria-hidden="true"></span><div><strong>Wait for a surgery date</strong><span>Plan for at least about 6 months from waitlist to surgery. Dates come out 3–4 weeks before.</span></div></li>
       <li class="consult-later"><span class="dot" aria-hidden="true"></span><div><strong>Surgery at UBC Hospital</strong><span>About 1.5–2 hours under general anaesthetic, usually one night in hospital.</span></div></li>
       <li class="consult-later"><span class="dot" aria-hidden="true"></span><div><strong>Recovery and follow-ups in Langley</strong><span>Weekly visits at first. Post-surgical orthodontics is usually another 3–6 months.</span></div></li>
-      <li class="consult-only"><span class="dot" aria-hidden="true"></span><div><strong>Orthodontics keeps going</strong><span>3–6 months after surgery, orthodontic treatment continues to settle the bite.</span></div></li>
     </ol>
 
     <h3>Orthodontics keeps going</h3>
@@ -707,7 +937,7 @@ footer.legal{
       <figcaption>Orthodontic treatment continues through surgery</figcaption>
     </figure>
     <p>Jaw surgery works together with orthodontic treatment. Your teeth still need to move before and after the operation.</p>
-    <div class="grid two">
+    <div class="grid two ortho-span">
       <div class="cell"><p class="num">6–18</p><p class="lbl">Months before surgery</p></div>
       <div class="cell"><p class="num">3–6</p><p class="lbl">Months after surgery</p></div>
     </div>
