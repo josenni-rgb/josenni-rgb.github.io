@@ -5,23 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src https: http:; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#5E6E7C">
+<meta name="theme-color" content="#5C7282">
 <meta name="description" content="Hourly fluid tracker for jaw surgery recovery with Dr. Ben Kang at Langley Oral &amp; Maxillofacial Surgery. Hourly totals and your name initial are shared with the clinic.">
 <title>Fluid Tracker | Langley Oral &amp; Maxillofacial Surgery</title>
-<link rel="preload" href="../../shared/fonts/big-shoulders-100.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../../shared/fonts/josefin-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../shared/journey.css">
+<link rel="preload" href="../fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../theme.css">
 <link rel="stylesheet" href="fluids.css">
 </head>
-<body>
+<body class="fluid-page">
 <a class="skip" href="#tracker">Skip to fluid tracker</a>
 
-<header class="hero wrap">
-  <p class="kicker">Langley Oral &amp; Maxillofacial Surgery · Dr. Ben Kang</p>
-  <h1><span>Fluid</span><span>Tracker</span></h1>
-  <p class="yearish">This hour</p>
-  <p class="lede">Drink 15 syringes every hour. Tap a syringe when you finish one. Tap again if you tapped by mistake.</p>
-  <p class="print-url">https://josenni-rgb.github.io/jaw-surgery-journey/fluids/</p>
+<header class="hero">
+  <div class="photo-bleed photo-brohm">
+    <div class="wrap">
+      <div class="card hero-card">
+        <p class="kicker">Langley Oral &amp; Maxillofacial Surgery · Dr. Ben Kang</p>
+        <h1><span>Fluid</span><span>Tracker</span></h1>
+        <p class="yearish">This hour</p>
+        <p class="lede">Drink 15 syringes every hour. Tap a syringe when you finish one. Tap again if you tapped by mistake.</p>
+        <p class="print-url">https://josenni-rgb.github.io/jaw-surgery-journey/fluids/</p>
+      </div>
+    </div>
+  </div>
 </header>
 
 <main>
@@ -66,6 +71,12 @@
     <footer class="legal wrap">
       <p>Hourly totals and your first name plus last initial are shared with the clinic. Follow Dr. Kang’s instructions for you.</p>
     </footer>
+    <section class="credits" aria-labelledby="photo-credits-title">
+      <h2 id="photo-credits-title">Photo credits</h2>
+      <ul>
+        <li>Green woods near Brohm Lake, Squamish. Photo by Bryce Evans. Wikimedia Commons / Unsplash. <a href="https://commons.wikimedia.org/wiki/File:Green_woods_near_Brohm_Lake_(Unsplash).jpg">CC0</a>.</li>
+      </ul>
+    </section>
   </div>
 </main>
 <script src="patient-link.js"></script>
