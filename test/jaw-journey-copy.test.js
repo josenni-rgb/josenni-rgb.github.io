@@ -73,6 +73,11 @@ test("stage query params and checklist still present", function () {
   assert.match(html, /main admissions desk/);
 });
 
+test("consult ortho stat uses ready-for-surgery label", function () {
+  assert.match(html, /<p class="num">3–6<\/p><p class="lbl">Months from when you are ready for surgery<\/p>/);
+  assert.doesNotMatch(html, /<p class="lbl">Months after surgery<\/p>/);
+});
+
 test("Day 0 UBC copy kept without duration", function () {
   assert.match(
     html,

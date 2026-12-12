@@ -473,6 +473,10 @@ li{margin:6px 0}
 }
 @media (min-width:640px){.grid.two{grid-template-columns:1fr 1fr}}
 .cell{padding:14px 12px 12px;border-bottom:1px solid var(--line)}
+.grid .cell .lbl{
+  line-height:1.4;
+  margin:0;
+}
 @media (min-width:640px){
   .grid.two .cell:nth-child(odd){border-right:1px solid var(--line)}
 }
