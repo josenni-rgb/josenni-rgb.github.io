@@ -596,11 +596,10 @@ footer.legal{
 }
 .hero-shot{display:none}
 .shots{display:grid;grid-template-columns:1fr;margin:16px 0 0;border:0;gap:12px}
-.shots .shot{margin:0;border:0}
-.shots .shot + .shot{border-top:0}
+.shots .shot{margin:8px 0 0;border:0}
+.shots .lbl{margin:0}
 @media (min-width:640px){
   .shots{grid-template-columns:1fr 1fr}
-  .shots .shot + .shot{border-top:0;border-left:0}
   .hero-shot img{max-height:320px}
   .shot img{max-height:280px}
 }
