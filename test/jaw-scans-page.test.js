@@ -70,4 +70,12 @@ test("patient helper toggle exists", function () {
   assert.match(scans, /data-role="helper"/);
 });
 
+test("What to bring section is gone; Before you come list stays", function () {
+  assert.doesNotMatch(scans, /What to bring/);
+  assert.doesNotMatch(scans, /BC Services Card \(Care Card\)/);
+  assert.doesNotMatch(scans, /parent or guardian is welcome/);
+  assert.match(scans, /Wear or bring your retainer, splint or aligners if you use them/);
+  assert.match(scans, /Remove all piercings before you arrive/);
+});
+
 console.log(n + " tests");
