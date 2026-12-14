@@ -22,6 +22,9 @@
       '<path d="M12 32.4v5.2"/>' +
     "</svg>";
 
+  var DROP_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="shape" d="M12 2.8c3.2 4.1 6.2 7.4 6.2 11.2a6.2 6.2 0 0 1-12.4 0c0-3.8 3-7.1 6.2-11.2z"/></svg>';
+
   var tickers = [];
   var flushing = null;
   var flushAgain = false;
@@ -195,7 +198,7 @@
     }
     var initialMatch = last.match(/^([A-Za-zÀ-ÖØ-öø-ÿ])\.?$/);
     if (!initialMatch) {
-      return { ok: false, error: "Use a last initial only — one letter, like K. Do not enter a full last name." };
+      return { ok: false, error: "Use a last initial only. One letter, like K. Do not enter a full last name." };
     }
     if (first.slice(1) === first.slice(1).toUpperCase()) {
       first = first.charAt(0).toUpperCase() + first.slice(1).toLowerCase();
@@ -508,6 +511,11 @@
     return flushQueue();
   }
 
+  function fmtHourLabel(h) {
+    var hh = h % 12 === 0 ? 12 : h % 12;
+    return hh + ":00 " + (h % 24 >= 12 ? "PM" : "AM");
+  }
+
   function formatCountdown(ms) {
     if (ms < 0) ms = 0;
     var total = Math.floor(ms / 1000);
@@ -559,8 +567,14 @@
     var whoSave = qs(root, "[data-fluid-who-save]");
     var sendBtn = qs(root, "[data-fluid-send]");
     var sendStatus = qs(root, "[data-fluid-send-status]");
+    var barEl = qs(root, "[data-fluid-bar]");
+    var winEl = qs(root, "[data-fluid-window]");
+    var calmEl = qs(root, "[data-fluid-calm]");
     if (!grid) return;
 
+    var isDrop = root.getAttribute("data-fluid-mark") === "drop";
+    if (root.getAttribute("data-fluid-inited") === "1") return;
+    root.setAttribute("data-fluid-inited", "1");
     var buttons = [];
     var ticks = emptyTicks();
     var currentKey = "";
@@ -596,9 +610,10 @@
     function makeButton(index) {
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "fluid-syringe";
+      btn.className = isDrop ? "drop" : "fluid-syringe";
       btn.setAttribute("data-syringe", String(index));
-      btn.innerHTML = SYRINGE_SVG;
+      if (isDrop) btn.setAttribute("role", "checkbox");
+      btn.innerHTML = isDrop ? DROP_SVG : SYRINGE_SVG;
       btn.addEventListener("click", function () {
         if (!named()) {
           paintWho();
@@ -615,6 +630,7 @@
       buttons.push(btn);
     }
 
+    grid.innerHTML = "";
     for (i = 0; i < GOAL; i++) makeButton(i);
 
     function applyHour(d) {
@@ -642,14 +658,30 @@
       for (i = 0; i < buttons.length; i++) {
         var on = !!ticks[i];
         buttons[i].classList.toggle("is-full", on);
-        buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
-        buttons[i].setAttribute(
-          "aria-label",
-          "Syringe " + (i + 1) + " of " + GOAL + (on ? ", done" : ", not yet")
-        );
+        if (isDrop) {
+          buttons[i].setAttribute("aria-checked", on ? "true" : "false");
+          buttons[i].setAttribute("aria-label", "Sip " + (i + 1) + " of " + GOAL);
+        } else {
+          buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+          buttons[i].setAttribute(
+            "aria-label",
+            "Syringe " + (i + 1) + " of " + GOAL + (on ? ", done" : ", not yet")
+          );
+        }
       }
 
       if (countEl) countEl.textContent = n + " of " + GOAL + " this hour";
+      if (barEl) barEl.style.width = Math.round((100 * n) / GOAL) + "%";
+      if (winEl) {
+        var hour = d.getHours();
+        winEl.textContent = fmtHourLabel(hour) + " to " + fmtHourLabel((hour + 1) % 24);
+      }
+      if (calmEl) {
+        calmEl.textContent =
+          n >= GOAL
+            ? "All " + GOAL + " done. Lovely. A fresh set starts at " + fmtHourLabel((d.getHours() + 1) % 24) + "."
+            : "Little sips are perfectly fine. A fresh set starts at " + fmtHourLabel((d.getHours() + 1) % 24) + ".";
+      }
       if (doneEl) {
         if (n >= GOAL) {
           doneEl.hidden = false;
@@ -723,25 +755,27 @@
         var d = nowDate();
         if (hourKey(d) !== currentKey) applyHour(d);
         saveTicks(d, ticks);
-        setText(sendStatus, "Sending today’s log…");
+        setText(sendStatus, "Sending today's log...");
         sendTodayNow().then(function (res) {
           if (res && res.skipped && res.reason === "empty-endpoint") {
             setText(sendStatus, "Saved on this phone. Clinic sending is not set up yet.");
             return;
           }
           if (res && res.failed) {
-            setText(sendStatus, "Couldn’t send just now. It will retry when you are back online.");
+            setText(sendStatus, "Could not send just now. It will retry when you are back online.");
             return;
           }
-          setText(sendStatus, "Today’s log sent to the clinic.");
+          setText(sendStatus, "Today's log sent to the clinic.");
         }).catch(function () {
-          setText(sendStatus, "Couldn’t send just now. It will retry when you are back online.");
+          setText(sendStatus, "Could not send just now. It will retry when you are back online.");
         });
       });
     }
 
     paintWho();
     paint();
+    paint._root = root;
+    tickers = tickers.filter(function (fn) { return fn._root && fn._root.isConnected; });
     tickers.push(paint);
     flushQueue();
   }
@@ -803,7 +837,13 @@
     tick: function () {
       var i;
       for (i = 0; i < tickers.length; i++) tickers[i]();
-    }
+    },
+    mount: function (root) {
+      if (!root) return;
+      tickers = tickers.filter(function (fn) { return fn._root && fn._root.isConnected; });
+      init(root);
+    },
+    fmtHourLabel: fmtHourLabel
   };
 
   if (document.readyState === "loading") {

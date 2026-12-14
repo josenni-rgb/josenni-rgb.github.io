@@ -34,7 +34,7 @@
     var first = String(raw || "").trim();
     if (!first) return { ok: false, error: "Enter a first name." };
     if (/[0-9]/.test(first) || /@/.test(first) || /https?:/i.test(first)) {
-      return { ok: false, error: "Use a first name only — no numbers, email, or phone." };
+      return { ok: false, error: "Use a first name only. No numbers, email, or phone." };
     }
     if (!/^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ'’-]*$/.test(first) || first.length < 2 || first.length > 30) {
       return { ok: false, error: "Use a first name only, like Sarah." };

@@ -1,0 +1,193 @@
+/* Shared Recovery Checklist look: Fira Sans, Great Vibes, Comforter.
+   Fonts are SIL Open Font License 1.1, subset to Latin. */
+@font-face{
+  font-family:"Fira Sans";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("fonts/fira-sans-400.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Fira Sans";
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+  src:url("fonts/fira-sans-600.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Fira Sans";
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+  src:url("fonts/fira-sans-700.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Great Vibes";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("fonts/great-vibes-400.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Comforter";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("fonts/comforter-400.woff2") format("woff2");
+}
+
+.rx-page .skip{
+  position:absolute;left:-999px;top:0;background:#3E4A58;color:#fff;
+  padding:10px 14px;z-index:50;text-decoration:none;
+}
+.rx-page .skip:focus{left:0}
+.rx-page .fluid-who-change{
+  margin-left:8px;padding:0;border:0;background:none;
+  color:#6B6E73;text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+  font-size:14px;
+}
+.rx-page .fluid-who-card[hidden],
+.rx-page [data-fluid-who][hidden],
+.rx-page [data-fluid-who-error][hidden],
+.rx-page [data-fluid-send][hidden],
+.rx-page [data-fluid-done][hidden]{display:none !important}
+
+body.rx-page{
+  background:#F3F2EE;color:#3A3D42;
+  font-family:"Fira Sans","Segoe UI",system-ui,sans-serif;
+  font-weight:400;font-size:17px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  padding:0 0 env(safe-area-inset-bottom);
+  margin:0;
+}
+.rx-page *{box-sizing:border-box}
+.rx-page .wrap{max-width:520px;margin:0 auto;padding:28px 20px 40px}
+.rx-page button,.rx-page input,.rx-page textarea{font:inherit;color:inherit}
+.rx-page button{cursor:pointer;border:0;background:none}
+.rx-page :focus-visible{outline:3px solid #4A5C73;outline-offset:2px}
+
+.rx-page header{text-align:center;padding:18px 8px 4px}
+.rx-page h1{
+  display:flex;flex-direction:column;align-items:center;gap:0;
+  color:#3E4A58;font-weight:400;margin:0;
+}
+.rx-page h1 .kicker{
+  font-family:"Fira Sans",sans-serif;font-weight:600;font-size:13px;
+  letter-spacing:.28em;text-transform:uppercase;color:#4A5C73;line-height:1.4;
+}
+.rx-page h1 .script{
+  font-family:"Great Vibes",cursive;font-weight:400;font-size:48px;
+  line-height:1.15;color:#3E4A58;padding:2px 8px 10px;
+}
+.rx-page h1 .script::after{
+  content:"";display:block;width:42px;height:1px;background:#4A5C73;
+  margin:8px auto 0;opacity:.7;
+}
+.rx-page .sub{margin-top:14px;font-size:15px;color:#5C5F64;line-height:1.5}
+
+.rx-page .water{
+  background:#EEF1F4;border-radius:20px;padding:22px 16px 18px;margin:22px 0 20px;
+  text-align:center;
+  box-shadow:0 1px 2px rgba(36,46,56,.05),0 10px 28px rgba(36,46,56,.07);
+  border:1px solid rgba(74,92,115,.06);
+}
+.rx-page .water h2,
+.rx-page .water .hand{
+  font-family:"Comforter",cursive;font-weight:400;font-size:34px;
+  line-height:1.2;color:#4A5C73;margin:0 0 8px;
+}
+.rx-page .water .ask{font-size:16px;font-weight:600;margin:0}
+.rx-page .water .win{
+  font-size:13px;font-weight:600;letter-spacing:.04em;color:#6B6E73;margin-top:6px;
+}
+.rx-page .drops{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:4px;
+  margin:16px auto 6px;max-width:360px;
+}
+.rx-page .drop{
+  width:100%;aspect-ratio:1/1;min-height:56px;display:grid;place-items:center;
+  border-radius:14px;padding:0;
+}
+.rx-page .drop svg{width:78%;height:78%;display:block;pointer-events:none}
+.rx-page .drop .shape{fill:#F4F6F8;stroke:#8A97A4;stroke-width:2.5;transition:fill .25s ease,stroke .25s ease}
+.rx-page .drop[aria-checked="true"] .shape,
+.rx-page .drop.is-full .shape{fill:#6B7C8C;stroke:#5A6B7A}
+.rx-page .drop:disabled{opacity:.45;cursor:not-allowed}
+.rx-page .bar{height:8px;border-radius:999px;background:#D4DAE0;overflow:hidden;margin:12px 6px 10px}
+.rx-page .bar i{display:block;height:100%;width:0;background:#6B7C8C;border-radius:999px;transition:width .3s ease}
+.rx-page .count{font-size:17px;font-weight:700;color:#3A3D42;margin:0}
+.rx-page .calm{font-size:15px;color:#6B6E73;margin-top:4px}
+.rx-page .today-line{
+  font-size:14px;font-weight:600;color:#4A5C73;margin:10px 0 0;
+}
+
+.rx-page .panel{
+  background:#FAFAF8;border-radius:18px;padding:16px 18px;margin:0 0 14px;
+  text-align:left;
+  box-shadow:0 1px 2px rgba(36,46,56,.04),0 8px 22px rgba(36,46,56,.05);
+}
+.rx-page .panel h2,
+.rx-page .panel .script-h{
+  font-family:"Comforter",cursive;font-weight:400;font-size:28px;
+  color:#3E4A58;margin:0 0 8px;
+}
+.rx-page .small{font-size:14px;color:#6B6E73;margin:0 0 10px}
+.rx-page label.f{
+  display:block;margin:12px 0 6px;
+  font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#4A5C73;
+}
+.rx-page input[type=text],
+.rx-page input[type=date]{
+  width:100%;margin:0;padding:12px 12px;min-height:48px;border-radius:12px;
+  background:#fff;border:1px solid rgba(74,92,115,.18);color:#3A3D42;
+}
+.rx-page .btn{
+  display:inline-flex;align-items:center;justify-content:center;width:100%;
+  min-height:48px;margin:10px 0 0;padding:12px 16px;border-radius:999px;
+  font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px;
+}
+.rx-page .btn.primary{background:#4A5C73;color:#FAFAF8}
+.rx-page .btn.soft{background:#FAFAF8;color:#4A5C73;box-shadow:0 1px 2px rgba(36,46,56,.05)}
+.rx-page .status{min-height:1.3em;margin:8px 0 0;font-size:14px;color:#6B6E73}
+
+.rx-page footer.clinic{
+  background:#EEF0F2;border-radius:20px;padding:20px 16px;display:flex;gap:14px;align-items:center;
+  margin-top:8px;text-align:left;
+  box-shadow:0 1px 2px rgba(36,46,56,.05),0 10px 28px rgba(36,46,56,.07);
+  border:1px solid rgba(74,92,115,.06);
+}
+.rx-page footer.clinic .tooth{width:48px;height:48px;flex:0 0 48px}
+.rx-page footer.clinic .cn{
+  font-weight:600;color:#3E4A58;font-size:13px;
+  letter-spacing:.08em;text-transform:uppercase;line-height:1.45;
+}
+.rx-page footer.clinic p{font-size:15px;margin:6px 0 0}
+.rx-page footer.clinic a{color:#4A5C73;font-weight:700;text-decoration:none}
+.rx-page .closing{
+  font-family:"Great Vibes",cursive;font-weight:400;font-size:26px;
+  line-height:1.25;color:#3E4A58;margin-top:8px;
+}
+.rx-page .btnrow{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.rx-page .lnk{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;
+  background:#FAFAF8;color:#4A5C73;font-weight:600;font-size:15px;text-decoration:none;
+  letter-spacing:.06em;text-transform:uppercase;
+  box-shadow:0 1px 2px rgba(36,46,56,.05);
+}
+
+.rx-page .privacy{
+  text-align:center;margin:12px 0 0;font-size:14px;color:#6B6E73;
+}
+.rx-page .fluid-done{
+  font-size:16px;font-weight:600;color:#3E4A58;margin:12px 0 0;
+}
+.rx-page .related{
+  text-align:center;margin:8px 0 18px;
+}
+.rx-page .related a{
+  color:#4A5C73;font-weight:600;text-decoration:underline;text-underline-offset:3px;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .rx-page .drop .shape,.rx-page .bar i{transition:none}
+}
