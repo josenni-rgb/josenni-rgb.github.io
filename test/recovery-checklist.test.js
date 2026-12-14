@@ -40,7 +40,8 @@ test("no default patient name or preset times", function () {
   assert.match(html, /name: '', note: ''/);
   assert.match(html, /painStart: null, lastPain: 1/);
   assert.match(html, /abxStart: null/);
-  assert.doesNotMatch(html, /Josenni|Sarah K|patientName/i);
+  assert.doesNotMatch(html, /Josenni|patientName/i);
+  assert.match(html, /placeholder: 'Sarah K\.'/);
 });
 
 test("defaults and URL params are present", function () {
@@ -56,10 +57,27 @@ test("defaults and URL params are present", function () {
   });
 });
 
-test("journey, scans, and fluids pages are not linked to this checklist", function () {
+test("journey and scans pages are not linked to this checklist", function () {
   assert.doesNotMatch(journey, /recovery-checklist/);
   assert.doesNotMatch(scans, /recovery-checklist/);
-  assert.doesNotMatch(fluids, /recovery-checklist/);
+});
+
+test("checklist loads the clinic fluid logger", function () {
+  assert.match(html, /fluids\/fluids\.js/);
+  assert.match(html, /fluids\/config\.js/);
+  assert.match(html, /Clinic fluid log/);
+  assert.match(html, /data-fluid-tracker/);
+  assert.match(html, /Drink 10cc of any fluid, 15 times this hour/);
+});
+
+test("fluids page matches the checklist look and keeps its URL", function () {
+  assert.match(fluids, /recovery-look\.css/);
+  assert.match(fluids, /data-fluid-tracker/);
+  assert.match(fluids, /data-fluid-mark="drop"/);
+  assert.match(fluids, /Drink 10cc of any fluid, 15 times this hour/);
+  assert.match(fluids, /recovery-checklist\//);
+  assert.doesNotMatch(fluids, /theme\.css/);
+  assert.doesNotMatch(fluids, /\u2014/);
 });
 
 console.log(n + " tests");
