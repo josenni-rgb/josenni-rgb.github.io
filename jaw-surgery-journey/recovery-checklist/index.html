@@ -283,6 +283,13 @@
   }
   .setup input[type=time] { max-width: 210px; }
   .azithro-box { margin-top: 8px; }
+  .pain-callout {
+    background: #E8EEF2; color: #3E4A58;
+    border-radius: 16px; padding: 14px 16px; margin: 0 0 14px;
+    font-size: 16px; line-height: 1.45;
+    border: 1px solid rgba(74, 92, 115, 0.10);
+  }
+  .setup .pain-callout { margin: 0 0 12px; }
 
   [hidden] { display: none !important; }
   .fluid-who-change {
@@ -317,6 +324,10 @@ var BASE_URL = '';
 
   /* ---------- defaults (no patient name, no pre-set times) ---------- */
   var TEAM_LINE = 'Follow the instructions from your surgical team. If anything here differs, their instructions come first.';
+  var PAIN_AHEAD = 'Stay ahead of the pain. Take your pain medicine on schedule, even if you are not in pain. Keep taking it this way until your first follow-up visit.';
+  function painAheadNote() {
+    return el('p', { class: 'pain-callout', role: 'note', text: PAIN_AHEAD });
+  }
   var DEFAULT_PAIN1 = 'Tylenol with Codeine';
   var DEFAULT_PAIN2 = 'Ibuprofen';
   var DEFAULT_ABX = 'Amoxicillin';
@@ -725,6 +736,7 @@ var BASE_URL = '';
     drawLastChips();
     box.appendChild(el('div', { class: 'panel' }, [
       el('h2', { text: 'Pain medicines' }),
+      painAheadNote(),
       el('label', { class: 'f', text: 'Medicine names' }),
       p1In, el('div', { class: 'gap' }), p2In,
       el('label', { class: 'f', text: 'Which one did you take most recently?' }),
@@ -880,6 +892,7 @@ var BASE_URL = '';
     else if (upNext) msg = 'Up next: ' + upNext.n + ' at ' + fmt12(upNext.t);
     else msg = 'Nothing else is due right now. Rest well.';
     app.appendChild(el('div', { class: 'next', role: 'status', text: msg }));
+    app.appendChild(painAheadNote());
 
     var seen = {}, legend = [];
     doses.forEach(function (d) {

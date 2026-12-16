@@ -21,6 +21,10 @@ var fluids = fs.readFileSync(
   path.join(ROOT, "jaw-surgery-journey/fluids/index.html"),
   "utf8"
 );
+var hub = fs.readFileSync(
+  path.join(ROOT, "journeys/index.html"),
+  "utf8"
+);
 
 var n = 0;
 function test(name, fn) {
@@ -57,6 +61,11 @@ test("defaults and URL params are present", function () {
   assert.match(html, /Azithromycin elixir: daily dose \(single dose\)/);
   assert.match(html, /Take once a day at the same time until the bottle is finished\./);
   assert.match(html, /Was that last dose the first dose \(a double dose\), or a daily dose\?/);
+  assert.match(
+    html,
+    /Stay ahead of the pain\. Take your pain medicine on schedule, even if you are not in pain\. Keep taking it this way until your first follow-up visit\./
+  );
+  assert.match(html, /pain-callout/);
   assert.match(html, /localStorage/);
   assert.match(html, /langleyOMS\.rx\.v2/);
   ["name", "abx", "abxStart", "painStart", "pain1", "pain2", "lastPain", "painEvery", "abxEvery", "abxLast", "hydration", "note"].forEach(function (k) {
@@ -64,9 +73,17 @@ test("defaults and URL params are present", function () {
   });
 });
 
-test("journey and scans pages are not linked to this checklist", function () {
-  assert.doesNotMatch(journey, /recovery-checklist/);
+test("journey recovery points to the checklist with a Click here cue", function () {
+  assert.match(journey, /href="recovery-checklist\/"/);
+  assert.match(journey, /rx-go-label">Recovery Checklist/);
+  assert.match(journey, /rx-go-cue">Click here/);
   assert.doesNotMatch(scans, /recovery-checklist/);
+});
+
+test("journeys hub points to the checklist with a Click here cue", function () {
+  assert.match(hub, /href="\.\.\/jaw-surgery-journey\/recovery-checklist\/"/);
+  assert.match(hub, /rx-go-label">Recovery Checklist/);
+  assert.match(hub, /rx-go-cue">Click here/);
 });
 
 test("checklist loads the clinic fluid logger", function () {
@@ -83,6 +100,8 @@ test("fluids page matches the checklist look and keeps its URL", function () {
   assert.match(fluids, /data-fluid-mark="drop"/);
   assert.match(fluids, /Drink 10cc of any fluid, 15 times this hour/);
   assert.match(fluids, /recovery-checklist\//);
+  assert.match(fluids, /rx-go-label">Recovery Checklist/);
+  assert.match(fluids, /rx-go-cue">Click here/);
   assert.doesNotMatch(fluids, /theme\.css/);
   assert.doesNotMatch(fluids, /\u2014/);
 });
