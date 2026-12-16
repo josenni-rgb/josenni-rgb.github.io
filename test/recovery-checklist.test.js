@@ -53,9 +53,13 @@ test("defaults and URL params are present", function () {
   assert.doesNotMatch(html, /'Clindamycin'|'Cephalexin'/);
   assert.match(html, /DEFAULT_PAIN_EVERY = 180/);
   assert.match(html, /DEFAULT_ABX_EVERY = 480/);
+  assert.match(html, /Azithromycin elixir: first dose \(double dose\)/);
+  assert.match(html, /Azithromycin elixir: daily dose \(single dose\)/);
+  assert.match(html, /Take once a day at the same time until the bottle is finished\./);
+  assert.match(html, /Was that last dose the first dose \(a double dose\), or a daily dose\?/);
   assert.match(html, /localStorage/);
   assert.match(html, /langleyOMS\.rx\.v2/);
-  ["name", "abx", "abxStart", "painStart", "pain1", "pain2", "lastPain", "painEvery", "abxEvery", "hydration", "note"].forEach(function (k) {
+  ["name", "abx", "abxStart", "painStart", "pain1", "pain2", "lastPain", "painEvery", "abxEvery", "abxLast", "hydration", "note"].forEach(function (k) {
     assert.match(html, new RegExp("'" + k + "'"));
   });
 });
