@@ -563,6 +563,8 @@ li{margin:6px 0}
   font-size:13px;font-weight:700;color:var(--accent);
   text-decoration:underline;text-underline-offset:3px;letter-spacing:.02em;
 }
+.has-date-only .rx-go{display:flex;margin-top:8px}
+.related .rx-go{align-items:center;text-decoration:none}
 
 details.faq{border-bottom:1px solid var(--line)}
 details.faq summary{
