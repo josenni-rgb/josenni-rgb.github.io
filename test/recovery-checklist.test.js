@@ -76,7 +76,11 @@ test("defaults and URL params are present", function () {
 test("journey recovery points to the checklist with a Click here cue", function () {
   assert.match(journey, /href="recovery-checklist\/"/);
   assert.match(journey, /rx-go-label">Recovery Checklist/);
+  assert.match(journey, /rx-go-label">Your Jaw Surgery Checklist/);
+  assert.match(journey, /rx-go-label">Jaw surgery checklist/);
   assert.match(journey, /rx-go-cue">Click here/);
+  assert.doesNotMatch(journey, /href="\.\.\/">Your Jaw Surgery Checklist/);
+  assert.doesNotMatch(journey, /href="\.\.\/">Jaw surgery checklist/);
   assert.doesNotMatch(scans, /recovery-checklist/);
 });
 
