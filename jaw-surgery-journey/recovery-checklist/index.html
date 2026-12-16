@@ -282,6 +282,7 @@
     font-weight: 600; color: #4A5C73; cursor: pointer;
   }
   .setup input[type=time] { max-width: 210px; }
+  .azithro-box { margin-top: 8px; }
 
   [hidden] { display: none !important; }
   .fluid-who-change {
@@ -322,13 +323,29 @@ var BASE_URL = '';
   var DEFAULT_PAIN_EVERY = 180; /* minutes between alternating pain doses */
   var DEFAULT_ABX_EVERY = 480;  /* minutes between antibiotic doses */
   var ABX_CHIPS = ['Amoxicillin', 'Azithromycin'];
+  var AZITHRO_EVERY = 1440;
+  var AZITHRO_FIRST = 'Azithromycin elixir: first dose (double dose)';
+  var AZITHRO_DAILY = 'Azithromycin elixir: daily dose (single dose)';
+  var AZITHRO_LINE = 'Take once a day at the same time until the bottle is finished.';
   function isRetiredAbx(name) {
     return /^(clindamycin|cephalexin)$/i.test(clean(name, 60));
+  }
+  function isAzithromycin(name) {
+    return /^azithromycin/i.test(clean(name, 60));
   }
   function normalizeAbx(name) {
     var n = clean(name, 60);
     if (!n || isRetiredAbx(n)) return DEFAULT_ABX;
+    if (isAzithromycin(n)) return 'Azithromycin';
     return n;
+  }
+  function azithroShowsFirstDose(c, now) {
+    if (!c || c.abxLast !== 'first') return false;
+    var today = dayKey(now || new Date());
+    if (c.abxFirstDay && c.abxFirstDay !== today) return false;
+    var nowMin = (now || new Date()).getHours() * 60 + (now || new Date()).getMinutes();
+    if (c.abxStart !== null && c.abxStart !== undefined && c.abxStart > nowMin) return false;
+    return true;
   }
   function migrateRetiredAbx(c) {
     if (!c) return false;
@@ -345,6 +362,20 @@ var BASE_URL = '';
     if (changed && c.note && /clindamycin|cephalexin/i.test(c.note)) c.note = buildNote(c);
     return changed;
   }
+  function migrateAzithro(c, now) {
+    if (!c || !isAzithromycin(c.abx)) return false;
+    if (c.abxLast !== 'first' && c.abxLast !== 'daily') c.abxLast = 'first';
+    c.abxEvery = AZITHRO_EVERY;
+    var stale = !(c.doses || []).some(function (d) {
+      return d && d.n && (d.n === AZITHRO_FIRST || d.n === AZITHRO_DAILY);
+    });
+    if (stale && c.abxStart !== null && c.abxStart !== undefined) {
+      buildDoses(c, now);
+      c.note = buildNote(c);
+      return true;
+    }
+    return false;
+  }
 
   function defaultConfig() {
     return {
@@ -352,7 +383,8 @@ var BASE_URL = '';
       ready: false,
       pain1: DEFAULT_PAIN1, pain2: DEFAULT_PAIN2, painEvery: DEFAULT_PAIN_EVERY,
       painStart: null, lastPain: 1,
-      abx: DEFAULT_ABX, abxEvery: DEFAULT_ABX_EVERY, abxStart: null
+      abx: DEFAULT_ABX, abxEvery: DEFAULT_ABX_EVERY, abxStart: null,
+      abxLast: 'first', abxFirstDay: ''
     };
   }
   function hoursLabel(mins) {
@@ -366,7 +398,8 @@ var BASE_URL = '';
     var parts = [];
     if (p1 && p2) parts.push('Take ' + p1 + ' and ' + p2 + ' alternately, every ' + hoursLabel(c.painEvery) + ', with or without pain.');
     else if (p1 || p2) parts.push('Take ' + (p1 || p2) + ' every ' + hoursLabel(c.painEvery) + ', with or without pain.');
-    if (abx) parts.push(abx + ' every ' + hoursLabel(c.abxEvery) + '.');
+    if (isAzithromycin(abx)) parts.push(AZITHRO_LINE);
+    else if (abx) parts.push(abx + ' every ' + hoursLabel(c.abxEvery) + '.');
     return parts.join(' ');
   }
   function addCycle(list, start, interval, names, nextId) {
@@ -380,8 +413,9 @@ var BASE_URL = '';
     }
     return nextId;
   }
-  function buildDoses(c) {
+  function buildDoses(c, now) {
     var list = [], id = 1;
+    now = now || new Date();
     var p1 = clean(c.pain1, 60), p2 = clean(c.pain2, 60);
     if (c.painStart !== null && c.painStart !== undefined) {
       var names;
@@ -391,7 +425,18 @@ var BASE_URL = '';
     }
     var abx = clean(c.abx, 60);
     if (c.abxStart !== null && c.abxStart !== undefined && abx) {
-      id = addCycle(list, c.abxStart, c.abxEvery, [abx], id);
+      if (isAzithromycin(abx)) {
+        c.abxEvery = AZITHRO_EVERY;
+        var azName = AZITHRO_DAILY;
+        if (azithroShowsFirstDose(c, now)) {
+          c.abxFirstDay = dayKey(now);
+          azName = AZITHRO_FIRST;
+        }
+        id = addCycle(list, c.abxStart, AZITHRO_EVERY, [azName], id);
+      } else {
+        if (!c.abxEvery || c.abxEvery === AZITHRO_EVERY) c.abxEvery = DEFAULT_ABX_EVERY;
+        id = addCycle(list, c.abxStart, c.abxEvery, [abx], id);
+      }
     }
     c.doses = list;
     c.nextId = id;
@@ -441,7 +486,7 @@ var BASE_URL = '';
   }
 
   /* ---------- URL parameters ---------- */
-  var PARAM_KEYS = ['name', 'meds', 'cc', 'times', 'hydration', 'note', 'abx', 'abxStart', 'painStart', 'pain1', 'pain2', 'lastPain', 'painEvery', 'abxEvery'];
+  var PARAM_KEYS = ['name', 'meds', 'cc', 'times', 'hydration', 'note', 'abx', 'abxStart', 'painStart', 'pain1', 'pain2', 'lastPain', 'painEvery', 'abxEvery', 'abxLast'];
   function getQuery() {
     var q = (SERVER_QS && SERVER_QS.charAt(0) !== '<') ? SERVER_QS : String(window.location.search || '').replace(/^\?/, '');
     return q;
@@ -452,7 +497,13 @@ var BASE_URL = '';
     if (p.has('pain2')) { var b = clean(p.get('pain2'), 60); if (b) c.pain2 = b; }
     if (p.has('abx')) { var x = clean(p.get('abx'), 60); if (x) c.abx = normalizeAbx(x); }
     if (p.has('painEvery')) c.painEvery = parseHours(p.get('painEvery'), 1, 12, c.painEvery);
-    if (p.has('abxEvery')) c.abxEvery = parseHours(p.get('abxEvery'), 1, 24, c.abxEvery);
+    if (p.has('abxLast')) {
+      var al = String(p.get('abxLast') || '').toLowerCase();
+      if (al === 'daily' || al === 'single') c.abxLast = 'daily';
+      else if (al === 'first' || al === 'double') c.abxLast = 'first';
+    }
+    if (isAzithromycin(c.abx)) c.abxEvery = AZITHRO_EVERY;
+    else if (p.has('abxEvery')) c.abxEvery = parseHours(p.get('abxEvery'), 1, 24, c.abxEvery);
     if (p.has('painStart')) { var ps = parseTime(p.get('painStart')); if (ps !== null) c.painStart = ps; }
     if (p.has('abxStart')) { var as = parseTime(p.get('abxStart')); if (as !== null) c.abxStart = as; }
     if (p.has('lastPain')) {
@@ -503,7 +554,8 @@ var BASE_URL = '';
     if (c.pain2 && c.pain2 !== DEFAULT_PAIN2) parts.push('pain2=' + encodeURIComponent(c.pain2));
     if (c.lastPain === 2) parts.push('lastPain=2');
     if (c.painEvery !== DEFAULT_PAIN_EVERY) parts.push('painEvery=' + (c.painEvery / 60));
-    if (c.abxEvery !== DEFAULT_ABX_EVERY) parts.push('abxEvery=' + (c.abxEvery / 60));
+    if (isAzithromycin(c.abx)) parts.push('abxLast=' + (c.abxLast === 'daily' ? 'daily' : 'first'));
+    else if (c.abxEvery !== DEFAULT_ABX_EVERY) parts.push('abxEvery=' + (c.abxEvery / 60));
     var meds = (c.doses || []).filter(function (d) { return d.t !== null && d.n; }).map(function (d) {
       return fmtShort(d.t) + '|' + d.n.replace(/[,;|]/g, ' ');
     }).join(',');
@@ -531,12 +583,22 @@ var BASE_URL = '';
     if (!S.hyd) S.hyd = freshHyd(now, S.cfg.sips);
     if (!S.cfg.doses) S.cfg.doses = [];
     migrateRetiredAbx(S.cfg);
+    migrateAzithro(S.cfg, now);
     rollover(now);
     saveStore();
   }
   function rollover(now) {
     var changed = false;
-    if (S.ticks.day !== dayKey(now)) { S.ticks = freshTicks(now); changed = true; }
+    if (S.ticks.day !== dayKey(now)) {
+      if (isAzithromycin(S.cfg.abx) && S.cfg.abxStart !== null && S.cfg.abxStart !== undefined) {
+        if (S.cfg.abxLast === 'first') S.cfg.abxLast = 'daily';
+        buildDoses(S.cfg, now);
+        var autoNote = buildNote(S.cfg);
+        if (!S.cfg.note || S.cfg.note.indexOf(AZITHRO_LINE) !== -1 || /Azithromycin every /i.test(S.cfg.note)) S.cfg.note = autoNote;
+      }
+      S.ticks = freshTicks(now);
+      changed = true;
+    }
     if (S.hyd.hour !== hourKey(now) || S.hyd.drops.length !== S.cfg.sips) {
       S.hyd = freshHyd(now, S.cfg.sips); changed = true;
     }
@@ -674,6 +736,35 @@ var BASE_URL = '';
     var abxIn = el('input', { type: 'text', maxlength: '60', value: c.abx, placeholder: DEFAULT_ABX, autocomplete: 'off', 'aria-label': 'Antibiotic name' });
     var abxTime = el('input', { type: 'time', value: c.abxStart !== null && c.abxStart !== undefined ? toInputTime(c.abxStart) : '', 'aria-label': 'Last antibiotic time' });
     var abxChips = el('div', { class: 'chips', role: 'group', 'aria-label': 'Common antibiotics' });
+    if (c.abxLast !== 'daily') c.abxLast = 'first';
+    var azithroBox = el('div', { class: 'azithro-box' });
+    azithroBox.appendChild(el('p', { class: 'small', text: AZITHRO_LINE }));
+    azithroBox.appendChild(el('label', { class: 'f', text: 'Was that last dose the first dose (a double dose), or a daily dose?' }));
+    var azithroKind = el('div', { class: 'chips', role: 'group', 'aria-label': 'Last Azithromycin dose type' });
+    function drawAzithroKind() {
+      azithroKind.innerHTML = '';
+      [{ id: 'first', text: 'First dose (double)' }, { id: 'daily', text: 'Daily dose (single)' }].forEach(function (opt) {
+        var on = c.abxLast === opt.id;
+        azithroKind.appendChild(el('button', {
+          type: 'button', class: 'chip' + (on ? ' on' : ''),
+          'aria-pressed': on ? 'true' : 'false', text: opt.text,
+          onclick: function () { c.abxLast = opt.id; drawAzithroKind(); }
+        }));
+      });
+    }
+    drawAzithroKind();
+    azithroBox.appendChild(azithroKind);
+    azithroBox.hidden = !isAzithromycin(c.abx);
+    var painEveryIn = el('input', { type: 'number', inputmode: 'numeric', min: '1', max: '12', step: '1', value: String(c.painEvery / 60), 'aria-label': 'Hours between pain medicines' });
+    var abxEveryIn = el('input', { type: 'number', inputmode: 'numeric', min: '1', max: '24', step: '1', value: String((c.abxEvery === AZITHRO_EVERY ? DEFAULT_ABX_EVERY : c.abxEvery) / 60), 'aria-label': 'Hours between antibiotic doses' });
+    var abxEveryWrap = el('div', { class: 'abx-every-wrap' }, [
+      el('label', { class: 'f', text: 'Hours between antibiotic doses' }), abxEveryIn
+    ]);
+    function syncAbxUi() {
+      var az = isAzithromycin(abxIn.value);
+      azithroBox.hidden = !az;
+      abxEveryWrap.hidden = az;
+    }
     function drawAbxChips() {
       abxChips.innerHTML = '';
       var cur = clean(abxIn.value, 60);
@@ -682,28 +773,28 @@ var BASE_URL = '';
         abxChips.appendChild(el('button', {
           type: 'button', class: 'chip' + (on ? ' on' : ''),
           'aria-pressed': on ? 'true' : 'false', text: name,
-          onclick: function () { abxIn.value = name; drawAbxChips(); }
+          onclick: function () { abxIn.value = name; drawAbxChips(); syncAbxUi(); }
         }));
       });
+      syncAbxUi();
     }
-    abxIn.addEventListener('input', drawAbxChips);
+    abxIn.addEventListener('input', function () { drawAbxChips(); });
     drawAbxChips();
     box.appendChild(el('div', { class: 'panel' }, [
       el('h2', { text: 'Antibiotic' }),
       el('label', { class: 'f', text: 'Antibiotic name' }),
       abxIn, abxChips,
       el('label', { class: 'f', text: 'Time of the last dose' }),
-      abxTime
+      abxTime,
+      azithroBox
     ]));
 
-    var painEveryIn = el('input', { type: 'number', inputmode: 'numeric', min: '1', max: '12', step: '1', value: String(c.painEvery / 60), 'aria-label': 'Hours between pain medicines' });
-    var abxEveryIn = el('input', { type: 'number', inputmode: 'numeric', min: '1', max: '24', step: '1', value: String(c.abxEvery / 60), 'aria-label': 'Hours between antibiotic doses' });
     var adv = el('details', { class: 'adv' }, [
       el('summary', { text: 'Advanced' }),
-      el('p', { class: 'small', text: 'The two pain medicines take turns. The default is every 3 hours (each one every 6 hours). The antibiotic default is every 8 hours.' }),
+      el('p', { class: 'small', text: 'The two pain medicines take turns. The default is every 3 hours (each one every 6 hours). For Amoxicillin, the default is every 8 hours.' }),
       el('div', { class: 'two' }, [
         el('div', null, [el('label', { class: 'f', text: 'Hours between pain medicines' }), painEveryIn]),
-        el('div', null, [el('label', { class: 'f', text: 'Hours between antibiotic doses' }), abxEveryIn])
+        abxEveryWrap
       ])
     ]);
     box.appendChild(el('div', { class: 'panel' }, [adv]));
@@ -715,7 +806,15 @@ var BASE_URL = '';
       c.pain2 = clean(p2In.value, 60) || DEFAULT_PAIN2;
       c.abx = normalizeAbx(abxIn.value);
       c.painEvery = parseHours(painEveryIn.value, 1, 12, DEFAULT_PAIN_EVERY);
-      c.abxEvery = parseHours(abxEveryIn.value, 1, 24, DEFAULT_ABX_EVERY);
+      if (isAzithromycin(c.abx)) {
+        c.abxEvery = AZITHRO_EVERY;
+        if (c.abxLast !== 'daily') c.abxLast = 'first';
+        c.abxFirstDay = '';
+      } else {
+        c.abxEvery = parseHours(abxEveryIn.value, 1, 24, DEFAULT_ABX_EVERY);
+        c.abxLast = 'first';
+        c.abxFirstDay = '';
+      }
       var pt = painTime.value, at = abxTime.value;
       c.painStart = /^\d{2}:\d{2}$/.test(pt) ? parseInt(pt.slice(0, 2), 10) * 60 + parseInt(pt.slice(3), 10) : null;
       c.abxStart = /^\d{2}:\d{2}$/.test(at) ? parseInt(at.slice(0, 2), 10) * 60 + parseInt(at.slice(3), 10) : null;
@@ -896,7 +995,7 @@ var BASE_URL = '';
     ed.appendChild(el('div', { class: 'panel' }, [el('h2', { text: 'First name' }), nameIn]));
 
     var dl = el('datalist', { id: 'medlist' });
-    [DEFAULT_ABX, 'Azithromycin', DEFAULT_PAIN1, DEFAULT_PAIN2].forEach(function (n) { dl.appendChild(el('option', { value: n })); });
+    [DEFAULT_ABX, 'Azithromycin', AZITHRO_FIRST, AZITHRO_DAILY, DEFAULT_PAIN1, DEFAULT_PAIN2].forEach(function (n) { dl.appendChild(el('option', { value: n })); });
     var listWrap = el('div');
     function drawDoses() {
       listWrap.innerHTML = '';
