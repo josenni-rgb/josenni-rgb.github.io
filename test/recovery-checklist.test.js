@@ -48,6 +48,9 @@ test("defaults and URL params are present", function () {
   assert.match(html, /Tylenol with Codeine/);
   assert.match(html, /Ibuprofen/);
   assert.match(html, /Amoxicillin/);
+  assert.match(html, /Azithromycin/);
+  assert.match(html, /ABX_CHIPS = \['Amoxicillin', 'Azithromycin'\]/);
+  assert.doesNotMatch(html, /'Clindamycin'|'Cephalexin'/);
   assert.match(html, /DEFAULT_PAIN_EVERY = 180/);
   assert.match(html, /DEFAULT_ABX_EVERY = 480/);
   assert.match(html, /localStorage/);

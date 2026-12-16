@@ -321,7 +321,30 @@ var BASE_URL = '';
   var DEFAULT_ABX = 'Amoxicillin';
   var DEFAULT_PAIN_EVERY = 180; /* minutes between alternating pain doses */
   var DEFAULT_ABX_EVERY = 480;  /* minutes between antibiotic doses */
-  var ABX_CHIPS = ['Amoxicillin', 'Clindamycin', 'Cephalexin'];
+  var ABX_CHIPS = ['Amoxicillin', 'Azithromycin'];
+  function isRetiredAbx(name) {
+    return /^(clindamycin|cephalexin)$/i.test(clean(name, 60));
+  }
+  function normalizeAbx(name) {
+    var n = clean(name, 60);
+    if (!n || isRetiredAbx(n)) return DEFAULT_ABX;
+    return n;
+  }
+  function migrateRetiredAbx(c) {
+    if (!c) return false;
+    var changed = false;
+    if (isRetiredAbx(c.abx)) { c.abx = DEFAULT_ABX; changed = true; }
+    if (c.doses) {
+      for (var i = 0; i < c.doses.length; i++) {
+        if (c.doses[i] && isRetiredAbx(c.doses[i].n)) {
+          c.doses[i].n = DEFAULT_ABX;
+          changed = true;
+        }
+      }
+    }
+    if (changed && c.note && /clindamycin|cephalexin/i.test(c.note)) c.note = buildNote(c);
+    return changed;
+  }
 
   function defaultConfig() {
     return {
@@ -427,7 +450,7 @@ var BASE_URL = '';
   function applyGenerator(c, p) {
     if (p.has('pain1')) { var a = clean(p.get('pain1'), 60); if (a) c.pain1 = a; }
     if (p.has('pain2')) { var b = clean(p.get('pain2'), 60); if (b) c.pain2 = b; }
-    if (p.has('abx')) { var x = clean(p.get('abx'), 60); if (x) c.abx = x; }
+    if (p.has('abx')) { var x = clean(p.get('abx'), 60); if (x) c.abx = normalizeAbx(x); }
     if (p.has('painEvery')) c.painEvery = parseHours(p.get('painEvery'), 1, 12, c.painEvery);
     if (p.has('abxEvery')) c.abxEvery = parseHours(p.get('abxEvery'), 1, 24, c.abxEvery);
     if (p.has('painStart')) { var ps = parseTime(p.get('painStart')); if (ps !== null) c.painStart = ps; }
@@ -507,6 +530,7 @@ var BASE_URL = '';
     if (!S.ticks) S.ticks = freshTicks(now);
     if (!S.hyd) S.hyd = freshHyd(now, S.cfg.sips);
     if (!S.cfg.doses) S.cfg.doses = [];
+    migrateRetiredAbx(S.cfg);
     rollover(now);
     saveStore();
   }
@@ -689,7 +713,7 @@ var BASE_URL = '';
       c.name = clean(nameIn.value, 30);
       c.pain1 = clean(p1In.value, 60) || DEFAULT_PAIN1;
       c.pain2 = clean(p2In.value, 60) || DEFAULT_PAIN2;
-      c.abx = clean(abxIn.value, 60) || DEFAULT_ABX;
+      c.abx = normalizeAbx(abxIn.value);
       c.painEvery = parseHours(painEveryIn.value, 1, 12, DEFAULT_PAIN_EVERY);
       c.abxEvery = parseHours(abxEveryIn.value, 1, 24, DEFAULT_ABX_EVERY);
       var pt = painTime.value, at = abxTime.value;
@@ -872,7 +896,7 @@ var BASE_URL = '';
     ed.appendChild(el('div', { class: 'panel' }, [el('h2', { text: 'First name' }), nameIn]));
 
     var dl = el('datalist', { id: 'medlist' });
-    [DEFAULT_ABX, 'Clindamycin', 'Cephalexin', DEFAULT_PAIN1, DEFAULT_PAIN2].forEach(function (n) { dl.appendChild(el('option', { value: n })); });
+    [DEFAULT_ABX, 'Azithromycin', DEFAULT_PAIN1, DEFAULT_PAIN2].forEach(function (n) { dl.appendChild(el('option', { value: n })); });
     var listWrap = el('div');
     function drawDoses() {
       listWrap.innerHTML = '';
