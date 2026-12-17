@@ -48,6 +48,17 @@ test("no default patient name or preset times", function () {
   assert.match(html, /placeholder: 'Sarah K\.'/);
 });
 
+test("setup asks for start times and auto-builds a timeline", function () {
+  assert.match(html, /Enter the time you started each medicine\. The rest of the day fills in for you\./);
+  assert.match(html, /id: 'start-times'/);
+  assert.match(html, /Time you started your pain medicine/);
+  assert.match(html, /Time you started your antibiotic/);
+  assert.match(html, /Your timeline will appear here as soon as you enter a start time/);
+  assert.match(html, /Plug in the time you started each medicine/);
+  assert.doesNotMatch(html, /Enter the last time you took each medicine/);
+  assert.doesNotMatch(html, /Time of that last dose/);
+});
+
 test("defaults and URL params are present", function () {
   assert.match(html, /Tylenol with Codeine/);
   assert.match(html, /Ibuprofen/);
@@ -74,14 +85,21 @@ test("defaults and URL params are present", function () {
 });
 
 test("journey recovery points to the checklist with a Click here cue", function () {
-  assert.match(journey, /href="recovery-checklist\/"/);
+  assert.match(journey, /href="recovery-checklist\/#start-times"/);
   assert.match(journey, /rx-go-label">Recovery Checklist/);
   assert.match(journey, /rx-go-label">Your Jaw Surgery Checklist/);
   assert.match(journey, /rx-go-label">Jaw surgery checklist/);
   assert.match(journey, /rx-go-cue">Click here/);
+  assert.match(journey, /rx-go-featured/);
   assert.doesNotMatch(journey, /href="\.\.\/">Your Jaw Surgery Checklist/);
   assert.doesNotMatch(journey, /href="\.\.\/">Jaw surgery checklist/);
   assert.doesNotMatch(scans, /recovery-checklist/);
+});
+
+test("surgery day and recovery views do not embed the fluid tracker", function () {
+  assert.doesNotMatch(journey, /data-fluid-tracker/);
+  assert.doesNotMatch(journey, /id="fluid-title"/);
+  assert.doesNotMatch(journey, /fluids\/fluids\.js/);
 });
 
 test("journeys hub points to the checklist with a Click here cue", function () {
