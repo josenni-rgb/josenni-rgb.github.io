@@ -256,19 +256,17 @@ function ticksWith(n) {
     await context.close();
   });
 
-  await check("recovery stage page also has the name prompt and send button", async function () {
+  await check("recovery stage page does not embed the fluid tracker", async function () {
     var context = await browser.createBrowserContext();
     var recovery = await context.newPage();
     await recovery.setViewport({ width: 390, height: 844, isMobile: true, deviceScaleFactor: 2 });
     await recovery.goto(site.origin + "/jaw-surgery-journey/?stage=recovery", { waitUntil: "networkidle0" });
+    var hasTracker = await recovery.$("[data-fluid-tracker]");
     var hasSend = await recovery.$("[data-fluid-send]");
-    var hasAsk = await recovery.$("[data-fluid-who-card]");
-    assert.ok(hasSend);
-    assert.ok(hasAsk);
-    var askVisible = await recovery.$eval("[data-fluid-who-card]", function (el) { return !el.hidden; });
-    assert.strictEqual(askVisible, true);
-    var sendLabel = await recovery.$eval("[data-fluid-send]", function (el) { return el.textContent.trim(); });
-    assert.strictEqual(sendLabel, "Send today's log now");
+    assert.strictEqual(hasTracker, null);
+    assert.strictEqual(hasSend, null);
+    var checklist = await recovery.$eval(".rx-go-featured", function (el) { return el.getAttribute("href"); });
+    assert.strictEqual(checklist, "recovery-checklist/#start-times");
     await context.close();
   });
 

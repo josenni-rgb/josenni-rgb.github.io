@@ -69,7 +69,7 @@ test("stage query params and checklist still present", function () {
   assert.match(html, /recovery/);
   assert.match(html, /has-date-only/);
   assert.match(html, /Your Jaw Surgery Checklist/);
-  assert.match(html, /href="recovery-checklist\/"/);
+  assert.match(html, /href="recovery-checklist\/#start-times"/);
   assert.doesNotMatch(html, /href="\.\.\/">Your Jaw Surgery Checklist/);
   assert.doesNotMatch(html, /href="\.\.\/">Jaw surgery checklist/);
   assert.match(html, /tel:\+16043710578/);

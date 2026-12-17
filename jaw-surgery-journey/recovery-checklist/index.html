@@ -281,7 +281,39 @@
     min-height: 44px; display: flex; align-items: center;
     font-weight: 600; color: #4A5C73; cursor: pointer;
   }
+  .start-card {
+    background: #E8EEF2;
+    border: 1px solid rgba(74, 92, 115, 0.16);
+    scroll-margin-top: 16px;
+  }
+  .start-card h2 { margin-bottom: 6px; }
   .setup input[type=time] { max-width: 210px; }
+  .setup input[type=time].start-time {
+    max-width: none;
+    width: 100%;
+    min-height: 64px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+  .preview-tl {
+    margin-top: 14px; padding-top: 12px;
+    border-top: 1px solid rgba(74, 92, 115, 0.12);
+  }
+  .preview-tl h3 {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: #5C5F64; margin: 0 0 8px;
+  }
+  .preview-tl ol { list-style: none; margin: 0; padding: 0; }
+  .preview-tl li {
+    display: flex; gap: 12px; align-items: baseline;
+    padding: 8px 0; border-bottom: 1px solid rgba(74, 92, 115, 0.08);
+    font-size: 16px; font-weight: 600; color: #3E4A58;
+  }
+  .preview-tl li:last-child { border-bottom: 0; }
+  .preview-tl .t { flex: 0 0 96px; color: #4A5C73; }
+  .preview-empty { font-size: 15px; color: #6B6E73; margin: 0; }
   .azithro-box { margin-top: 8px; }
   .pain-callout {
     background: #E8EEF2; color: #3E4A58;
@@ -688,10 +720,9 @@ var BASE_URL = '';
     app.appendChild(brandHeader(''));
     var box = el('div', { class: 'setup' });
     box.appendChild(el('h2', { class: 'setup-title', text: 'Set up your checklist' }));
-    box.appendChild(el('p', { class: 'intro', text: 'Enter the last time you took each medicine. We will fill in the rest of the day for you.' }));
+    box.appendChild(el('p', { class: 'intro', text: 'Enter the time you started each medicine. The rest of the day fills in for you.' }));
 
     var nameIn = el('input', { type: 'text', maxlength: '30', value: c.name || '', placeholder: 'First name (optional)', autocomplete: 'off', 'aria-label': 'First name (optional)' });
-    box.appendChild(el('div', { class: 'panel' }, [el('h2', { text: 'First name' }), el('p', { class: 'small', text: 'You can leave this blank.' }), nameIn]));
 
     var fluidsWho = '', fluidsSurg = '';
     try {
@@ -703,18 +734,10 @@ var BASE_URL = '';
     } catch (e) {}
     var whoIn = el('input', { type: 'text', maxlength: '40', value: fluidsWho, placeholder: 'Sarah K.', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', 'aria-label': 'First name and last initial for the clinic fluid log' });
     var surgIn = el('input', { type: 'date', value: fluidsSurg, 'aria-label': 'Surgery date (optional)' });
-    box.appendChild(el('div', { class: 'panel' }, [
-      el('h2', { text: 'Clinic fluid log' }),
-      el('p', { class: 'small', text: 'Hourly drink totals are shared with the clinic. Use a first name and last initial only, like Sarah K. Do not enter a full last name, PHN, birthdate, email, or phone.' }),
-      el('label', { class: 'f', text: 'First name and last initial' }),
-      whoIn,
-      el('label', { class: 'f', text: 'Surgery date (optional)' }),
-      surgIn
-    ]));
 
     var p1In = el('input', { type: 'text', maxlength: '60', value: c.pain1, placeholder: DEFAULT_PAIN1, autocomplete: 'off', 'aria-label': 'First pain medicine' });
     var p2In = el('input', { type: 'text', maxlength: '60', value: c.pain2, placeholder: DEFAULT_PAIN2, autocomplete: 'off', 'aria-label': 'Second pain medicine' });
-    var painTime = el('input', { type: 'time', value: c.painStart !== null && c.painStart !== undefined ? toInputTime(c.painStart) : '', 'aria-label': 'Last pain medicine time' });
+    var painTime = el('input', { type: 'time', class: 'start-time', value: c.painStart !== null && c.painStart !== undefined ? toInputTime(c.painStart) : '', 'aria-label': 'Time you started your pain medicine' });
     var lastWrap = el('div', { class: 'chips', role: 'group', 'aria-label': 'Which pain medicine was taken last' });
     function lastPainValue() { return c.lastPain === 2 ? 2 : 1; }
     function drawLastChips() {
@@ -727,26 +750,16 @@ var BASE_URL = '';
         lastWrap.appendChild(el('button', {
           type: 'button', class: 'chip' + (on ? ' on' : ''),
           'aria-pressed': on ? 'true' : 'false', text: label,
-          onclick: function () { c.lastPain = which; drawLastChips(); }
+          onclick: function () { c.lastPain = which; drawLastChips(); drawPreview(); }
         }));
       });
     }
-    p1In.addEventListener('input', drawLastChips);
-    p2In.addEventListener('input', drawLastChips);
+    p1In.addEventListener('input', function () { drawLastChips(); drawPreview(); });
+    p2In.addEventListener('input', function () { drawLastChips(); drawPreview(); });
     drawLastChips();
-    box.appendChild(el('div', { class: 'panel' }, [
-      el('h2', { text: 'Pain medicines' }),
-      painAheadNote(),
-      el('label', { class: 'f', text: 'Medicine names' }),
-      p1In, el('div', { class: 'gap' }), p2In,
-      el('label', { class: 'f', text: 'Which one did you take most recently?' }),
-      lastWrap,
-      el('label', { class: 'f', text: 'Time of that last dose' }),
-      painTime
-    ]));
 
     var abxIn = el('input', { type: 'text', maxlength: '60', value: c.abx, placeholder: DEFAULT_ABX, autocomplete: 'off', 'aria-label': 'Antibiotic name' });
-    var abxTime = el('input', { type: 'time', value: c.abxStart !== null && c.abxStart !== undefined ? toInputTime(c.abxStart) : '', 'aria-label': 'Last antibiotic time' });
+    var abxTime = el('input', { type: 'time', class: 'start-time', value: c.abxStart !== null && c.abxStart !== undefined ? toInputTime(c.abxStart) : '', 'aria-label': 'Time you started your antibiotic' });
     var abxChips = el('div', { class: 'chips', role: 'group', 'aria-label': 'Common antibiotics' });
     if (c.abxLast !== 'daily') c.abxLast = 'first';
     var azithroBox = el('div', { class: 'azithro-box' });
@@ -760,7 +773,7 @@ var BASE_URL = '';
         azithroKind.appendChild(el('button', {
           type: 'button', class: 'chip' + (on ? ' on' : ''),
           'aria-pressed': on ? 'true' : 'false', text: opt.text,
-          onclick: function () { c.abxLast = opt.id; drawAzithroKind(); }
+          onclick: function () { c.abxLast = opt.id; drawAzithroKind(); drawPreview(); }
         }));
       });
     }
@@ -785,20 +798,106 @@ var BASE_URL = '';
         abxChips.appendChild(el('button', {
           type: 'button', class: 'chip' + (on ? ' on' : ''),
           'aria-pressed': on ? 'true' : 'false', text: name,
-          onclick: function () { abxIn.value = name; drawAbxChips(); syncAbxUi(); }
+          onclick: function () { abxIn.value = name; drawAbxChips(); syncAbxUi(); drawPreview(); }
         }));
       });
       syncAbxUi();
     }
-    abxIn.addEventListener('input', function () { drawAbxChips(); });
+    abxIn.addEventListener('input', function () { drawAbxChips(); drawPreview(); });
     drawAbxChips();
+
+    var preview = el('div', { class: 'preview-tl', 'aria-live': 'polite' });
+    function minutesFromTimeInput(v) {
+      return /^\d{2}:\d{2}$/.test(v) ? parseInt(v.slice(0, 2), 10) * 60 + parseInt(v.slice(3), 10) : null;
+    }
+    function snapshotFromSetup() {
+      var draft = {
+        pain1: clean(p1In.value, 60) || DEFAULT_PAIN1,
+        pain2: clean(p2In.value, 60) || DEFAULT_PAIN2,
+        lastPain: c.lastPain === 2 ? 2 : 1,
+        painEvery: parseHours(painEveryIn.value, 1, 12, DEFAULT_PAIN_EVERY),
+        painStart: minutesFromTimeInput(painTime.value),
+        abx: normalizeAbx(abxIn.value),
+        abxEvery: parseHours(abxEveryIn.value, 1, 24, DEFAULT_ABX_EVERY),
+        abxStart: minutesFromTimeInput(abxTime.value),
+        abxLast: c.abxLast === 'daily' ? 'daily' : 'first',
+        abxFirstDay: '',
+        doses: [],
+        nextId: 1
+      };
+      if (isAzithromycin(draft.abx)) draft.abxEvery = AZITHRO_EVERY;
+      buildDoses(draft);
+      return draft;
+    }
+    function drawPreview() {
+      preview.innerHTML = '';
+      var draft = snapshotFromSetup();
+      var list = (draft.doses || []).slice();
+      var start = null;
+      if (draft.painStart !== null && draft.abxStart !== null) start = Math.min(draft.painStart, draft.abxStart);
+      else if (draft.painStart !== null) start = draft.painStart;
+      else if (draft.abxStart !== null) start = draft.abxStart;
+      list.sort(function (a, b) {
+        if (start === null) return a.t - b.t;
+        return ((a.t - start + 1440) % 1440) - ((b.t - start + 1440) % 1440);
+      });
+      if (!list.length) {
+        preview.appendChild(el('p', { class: 'preview-empty', text: 'Your timeline will appear here as soon as you enter a start time.' }));
+        return;
+      }
+      preview.appendChild(el('h3', { text: 'Your timeline' }));
+      var ol = el('ol');
+      list.forEach(function (d) {
+        ol.appendChild(el('li', null, [
+          el('span', { class: 't', text: fmt12(d.t) }),
+          el('span', { text: d.n })
+        ]));
+      });
+      preview.appendChild(ol);
+    }
+    painTime.addEventListener('input', drawPreview);
+    painTime.addEventListener('change', drawPreview);
+    abxTime.addEventListener('input', drawPreview);
+    abxTime.addEventListener('change', drawPreview);
+    painEveryIn.addEventListener('input', drawPreview);
+    abxEveryIn.addEventListener('input', drawPreview);
+    drawPreview();
+
+    box.appendChild(el('div', { class: 'panel start-card', id: 'start-times' }, [
+      el('h2', { text: 'Start times' }),
+      el('p', { class: 'small', text: 'Plug in the time you started each medicine. The timeline fills in from there.' }),
+      el('label', { class: 'f', text: 'Time you started your pain medicine' }),
+      painTime,
+      el('label', { class: 'f', text: 'Time you started your antibiotic' }),
+      abxTime,
+      preview
+    ]));
+    box.appendChild(el('div', { class: 'panel' }, [
+      el('h2', { text: 'Pain medicines' }),
+      painAheadNote(),
+      el('label', { class: 'f', text: 'Medicine names' }),
+      p1In, el('div', { class: 'gap' }), p2In,
+      el('label', { class: 'f', text: 'Which one did you take most recently?' }),
+      lastWrap
+    ]));
     box.appendChild(el('div', { class: 'panel' }, [
       el('h2', { text: 'Antibiotic' }),
       el('label', { class: 'f', text: 'Antibiotic name' }),
       abxIn, abxChips,
-      el('label', { class: 'f', text: 'Time of the last dose' }),
-      abxTime,
       azithroBox
+    ]));
+    box.appendChild(el('div', { class: 'panel' }, [
+      el('h2', { text: 'First name' }),
+      el('p', { class: 'small', text: 'You can leave this blank.' }),
+      nameIn
+    ]));
+    box.appendChild(el('div', { class: 'panel' }, [
+      el('h2', { text: 'Clinic fluid log' }),
+      el('p', { class: 'small', text: 'Hourly drink totals are shared with the clinic. Use a first name and last initial only, like Sarah K. Do not enter a full last name, PHN, birthdate, email, or phone.' }),
+      el('label', { class: 'f', text: 'First name and last initial' }),
+      whoIn,
+      el('label', { class: 'f', text: 'Surgery date (optional)' }),
+      surgIn
     ]));
 
     var adv = el('details', { class: 'adv' }, [
