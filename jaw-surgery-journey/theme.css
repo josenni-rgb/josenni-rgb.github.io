@@ -341,6 +341,18 @@ html.stage-lock[data-open-stage="recovery"] .emergency-only{display:none}
 html.stage-lock[data-open-stage="recovery"] .clinic-call-only{display:inline}
 html.stage-lock .staff-only{display:none!important}
 
+html.stage-lock[data-open-stage="date"] .hero,
+html.stage-lock[data-open-stage="recovery"] .hero,
+html.stage-lock[data-open-stage="date"] .overview,
+html.stage-lock[data-open-stage="recovery"] .overview,
+html.stage-lock[data-open-stage="date"] .jump,
+html.stage-lock[data-open-stage="recovery"] .jump,
+html.js.stage-lock[data-open-stage="date"] .jump,
+html.js.stage-lock[data-open-stage="recovery"] .jump,
+html.stage-lock[data-open-stage="date"] .staff-slot,
+html.stage-lock[data-open-stage="recovery"] .staff-slot{
+  display:none !important;
+}
 html.stage-lock[data-open-stage="date"] .hero .photo-bleed,
 html.stage-lock[data-open-stage="recovery"] .hero .photo-bleed{
   background-image:none;
@@ -358,6 +370,10 @@ html.stage-lock[data-open-stage="date"] .stage-band[data-stage="date"] .stage-ph
 html.stage-lock[data-open-stage="recovery"] .stage-band[data-stage="recovery"] .stage-photo,
 html.stage-lock[data-open-stage="recovery"] .recovery-band-shot{
   display:none;
+}
+html.stage-lock[data-open-stage="date"] .stage-band[data-stage="date"],
+html.stage-lock[data-open-stage="recovery"] .stage-band[data-stage="recovery"]{
+  padding-top:clamp(24px, 5vw, 40px);
 }
 html.stage-lock[data-open-stage="date"] .stage-band[data-stage="date"] .card-slot,
 html.stage-lock[data-open-stage="recovery"] .stage-band[data-stage="recovery"] .card-slot{

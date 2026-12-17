@@ -9,6 +9,10 @@ var html = fs.readFileSync(
   path.join(ROOT, "jaw-surgery-journey/index.html"),
   "utf8"
 );
+var css = fs.readFileSync(
+  path.join(ROOT, "jaw-surgery-journey/theme.css"),
+  "utf8"
+);
 
 var n = 0;
 function test(name, fn) {
@@ -79,6 +83,17 @@ test("stage query params and checklist still present", function () {
 test("consult ortho stat uses ready-for-surgery label", function () {
   assert.match(html, /<p class="num">3–6<\/p><p class="lbl">Months from when you are ready for surgery<\/p>/);
   assert.doesNotMatch(html, /<p class="lbl">Months after surgery<\/p>/);
+});
+
+test("surgery day and recovery lock hide the stats map and jump nav", function () {
+  assert.match(css, /html\.stage-lock\[data-open-stage="date"\] \.overview/);
+  assert.match(css, /html\.stage-lock\[data-open-stage="recovery"\] \.overview/);
+  assert.match(css, /html\.stage-lock\[data-open-stage="date"\] \.jump/);
+  assert.match(css, /html\.stage-lock\[data-open-stage="recovery"\] \.jump/);
+  assert.match(css, /html\.js\.stage-lock\[data-open-stage="recovery"\] \.jump/);
+  assert.match(html, /class="overview"/);
+  assert.match(html, /class="jump no-print"/);
+  assert.match(html, /Stages on this path/);
 });
 
 test("Day 0 UBC copy kept without duration", function () {

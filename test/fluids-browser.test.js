@@ -267,6 +267,30 @@ function ticksWith(n) {
     assert.strictEqual(hasSend, null);
     var checklist = await recovery.$eval(".rx-go-featured", function (el) { return el.getAttribute("href"); });
     assert.strictEqual(checklist, "recovery-checklist/#start-times");
+    var hidden = await recovery.evaluate(function () {
+      function vis(sel) {
+        var el = document.querySelector(sel);
+        if (!el) return "missing";
+        var s = getComputedStyle(el);
+        if (s.display === "none" || s.visibility === "hidden") return true;
+        var r = el.getBoundingClientRect();
+        return r.width === 0 && r.height === 0;
+      }
+      return {
+        overview: vis(".overview"),
+        jump: vis(".jump"),
+        hero: vis(".hero"),
+        facts: vis(".facts"),
+        recovery: vis("#recovery"),
+        featuredTop: document.querySelector("#recovery .rx-go-featured").getBoundingClientRect().top
+      };
+    });
+    assert.strictEqual(hidden.overview, true);
+    assert.strictEqual(hidden.jump, true);
+    assert.strictEqual(hidden.hero, true);
+    assert.strictEqual(hidden.facts, true);
+    assert.strictEqual(hidden.recovery, false);
+    assert.ok(hidden.featuredTop < 420, "checklist should sit near the top, was " + hidden.featuredTop);
     await context.close();
   });
 
