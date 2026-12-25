@@ -51,6 +51,10 @@
   <symbol id="rx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="3.5" width="12" height="17" rx="1"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
   <symbol id="faq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="7.5"/><path d="M9.6 10a2.4 2.4 0 1 1 4 1.6c-.7.7-1.6 1.1-1.6 2.2"/><path d="M12 16.6h.01"/></symbol>
   <symbol id="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><rect x="6" y="11" width="12" height="9" rx="1"/><path d="M8.5 11V8.2a3.5 3.5 0 0 1 7 0V11"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><path d="M8.5 12.2 11 14.6 15.5 9.6"/></symbol>
+  <symbol id="braces" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M5 8.5c1.2-2.4 4-4 7-4s5.8 1.6 7 4"/><path d="M5 15.5c1.2 2.4 4 4 7 4s5.8-1.6 7-4"/><path d="M6.5 10.5v3M9.5 10v4M12 9.5v5M14.5 10v4M17.5 10.5v3"/><path d="M6 12h12"/></symbol>
+  <symbol id="letter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><rect x="4" y="6" width="16" height="12" rx="1"/><path d="M4.5 7.5 12 13l7.5-5.5"/></symbol>
+  <symbol id="smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><path d="M8.5 14c1.2 1.6 2.7 2.4 3.5 2.4s2.3-.8 3.5-2.4"/><path d="M9 10h.01M15 10h.01"/></symbol>
 </svg>
 
 <header class="hero">
@@ -60,7 +64,8 @@
         <p class="kicker">Langley Oral &amp; Maxillofacial Surgery · Dr. Ben Kang</p>
         <h1><span>Your Jaw</span><span>Surgery</span></h1>
         <p class="yearish">Journey</p>
-        <p class="lede">From consult, to UBC Hospital, to recovery at home. Tap a stage on the cards that matches where you are today.</p>
+        <p class="lede staff-keep">From consult, to UBC Hospital, to recovery at home. Tap a stage on the cards that matches where you are today.</p>
+        <p class="lede consult-only">You are here · after your consult. One next step: keep going with your orthodontist.</p>
         <p class="print-url">https://josenni-rgb.github.io/jaw-surgery-journey/</p>
       </div>
     </div>
@@ -197,13 +202,58 @@
   </div>
   <div class="card-slot">
   <article class="panel" id="consult" data-lock="stage">
-    <p class="lbl">Stage 01</p>
+    <p class="lbl staff-keep">Stage 01</p>
+    <p class="lbl consult-only">You are here</p>
     <h2>After Your Consult</h2>
     <p class="intro staff-keep">You have met Dr. Kang and talked about jaw surgery. Next comes orthodontic treatment, paperwork, and a hospital waitlist. This is the full overview of the path ahead.</p>
     <p class="intro consult-only">You have met Dr. Kang and talked about jaw surgery. Next comes you continuing treatment with your orthodontist.</p>
 
-    <h3>The path at a glance</h3>
-    <ol class="rows">
+    <div class="next-now">
+      <p class="lbl">Your next step</p>
+      <strong>Keep going with your orthodontist</strong>
+      <p>Stay with your orthodontic treatment. When you are getting close, your orthodontist sends a readiness letter. That letter is how this clinic takes the next step.</p>
+    </div>
+
+    <div class="consult-story" aria-labelledby="consult-story-title">
+      <h3 class="story-title" id="consult-story-title">Where you are now</h3>
+      <ol class="story-strip">
+        <li class="done"><strong>Consult</strong><span>Done</span></li>
+        <li class="now"><strong>Orthodontics</strong><span>You are here</span></li>
+        <li><strong>Readiness letter</strong><span>Then</span></li>
+        <li><strong>Keeps going</strong><span>After surgery</span></li>
+      </ol>
+    </div>
+
+    <h3 class="flow-title">The path at a glance</h3>
+    <ol class="consult-flow">
+      <li class="done">
+        <span class="flow-mark" aria-hidden="true"><svg><use href="#check"/></svg></span>
+        <span class="flow-tag">Done</span>
+        <strong>You met Dr. Kang</strong>
+        <span class="flow-copy">You talked about jaw surgery. This consult is complete.</span>
+      </li>
+      <li class="now">
+        <span class="flow-mark" aria-hidden="true"><svg><use href="#braces"/></svg></span>
+        <span class="flow-tag">Now</span>
+        <strong>Keep going with orthodontics</strong>
+        <span class="flow-copy">Pre-surgical orthodontic treatment is usually 6–18 months.</span>
+      </li>
+      <li>
+        <span class="flow-mark" aria-hidden="true"><svg><use href="#letter"/></svg></span>
+        <span class="flow-tag">Then</span>
+        <strong>Readiness letter from your orthodontist</strong>
+        <span class="flow-copy">Sent about 6–7 months before orthodontic treatment is expected to finish. No letter means no next step.</span>
+      </li>
+      <li>
+        <span class="flow-mark" aria-hidden="true"><svg><use href="#smile"/></svg></span>
+        <span class="flow-tag">After surgery</span>
+        <strong>Orthodontics keeps going</strong>
+        <span class="flow-copy">3–6 months after surgery, orthodontic treatment continues to settle the bite.</span>
+      </li>
+    </ol>
+
+    <h3 class="glance-title staff-keep">The path at a glance</h3>
+    <ol class="rows glance-list">
       <li><span class="dot" aria-hidden="true"></span><div><strong>Keep going with orthodontics</strong><span>Pre-surgical orthodontic treatment is usually 6–18 months.</span></div></li>
       <li><span class="dot" aria-hidden="true"></span><div><strong>Readiness letter from your orthodontist</strong><span>Sent about 6–7 months before orthodontic treatment is expected to finish. No letter means no next step.</span></div></li>
       <li class="consult-later"><span class="dot" aria-hidden="true"></span><div><strong>OR Package → UBC Hospital waitlist</strong><span>You fill it in; the clinic faxes it to the hospital. This is how you get on the waitlist.</span></div></li>
@@ -219,7 +269,7 @@
       <img src="photos/cypress-mist.jpg" width="1280" height="960" alt="Misty forest in Cypress Provincial Park, British Columbia.">
     </figure>
     <p>Jaw surgery works together with orthodontic treatment. Your teeth still need to move before and after the operation.</p>
-    <div class="grid two">
+    <div class="grid two ortho-span">
       <div class="cell"><p class="num">6–18</p><p class="lbl">Months before surgery</p></div>
       <div class="cell"><p class="num">3–6</p><p class="lbl">Months from when you are ready for surgery</p></div>
     </div>

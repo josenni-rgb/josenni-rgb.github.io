@@ -341,6 +341,178 @@ html.stage-lock[data-open-stage="recovery"] .emergency-only{display:none}
 html.stage-lock[data-open-stage="recovery"] .clinic-call-only{display:inline}
 html.stage-lock .staff-only{display:none!important}
 
+/* After-consult: a linear infographic instead of locked stage cards. */
+html.stage-lock[data-open-stage="consult"] .staff-keep{display:none!important}
+html.stage-lock[data-open-stage="consult"] .overview,
+html.stage-lock[data-open-stage="consult"] .staff-slot,
+html.stage-lock[data-open-stage="consult"] .glance-title,
+html.stage-lock[data-open-stage="consult"] .glance-list{display:none!important}
+html.stage-lock[data-open-stage="consult"] .jump a[data-lock="stage"]:not([data-stage="consult"]),
+html.stage-lock[data-open-stage="consult"] .jump a[data-stage="pharmacies"]{display:none}
+.consult-story,
+.consult-flow,
+.flow-title,
+.next-now{display:none}
+html.stage-lock[data-open-stage="consult"] .consult-story{display:block;margin:4px 0 6px}
+html.stage-lock[data-open-stage="consult"] .flow-title{display:block}
+html.stage-lock[data-open-stage="consult"] .story-title{
+  border:0;padding:14px 0 10px;margin:8px 0 0;text-align:center;
+}
+.story-title{
+  font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
+  text-align:center;margin:0 0 10px;color:var(--accent);
+}
+.story-strip{
+  list-style:none;padding:0;margin:0;
+  display:grid;gap:0;
+}
+.story-strip li{
+  position:relative;margin:0;padding:8px 0 14px 28px;
+  border-left:1px solid var(--line);
+}
+.story-strip li::before{
+  content:"";position:absolute;left:-5px;top:12px;
+  width:9px;height:9px;border-radius:50%;
+  border:1px solid var(--accent);background:var(--white);z-index:1;
+}
+.story-strip li.now::before{
+  width:11px;height:11px;left:-6px;top:11px;background:var(--accent);border-color:var(--accent);
+}
+.story-strip li:last-child{padding-bottom:2px;border-left-color:transparent}
+.story-strip strong{
+  display:block;font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;font-weight:600;color:var(--heading);
+}
+.story-strip span{
+  display:block;font-size:.9rem;color:var(--body);letter-spacing:0;
+}
+@media (min-width:720px){
+  .story-strip{
+    grid-template-columns:repeat(4,1fr);
+    margin:18px 0 8px;padding-top:8px;
+  }
+  .story-strip li{
+    border-left:0;text-align:center;padding:22px 10px 8px;margin:0;
+  }
+  .story-strip li::before{
+    left:50%;top:0;transform:translate(-50%,-50%);
+  }
+  .story-strip li.now::before{left:50%;top:0}
+  .story-strip li:last-child{border-left:0}
+  .story-strip li::after{
+    content:"";position:absolute;left:0;right:0;top:0;
+    height:1px;background:var(--line);z-index:0;
+  }
+  .story-strip li:first-child::after{left:50%}
+  .story-strip li:last-child::after{right:50%}
+}
+html.stage-lock[data-open-stage="consult"] .next-now{
+  display:block;
+  margin:0 0 18px;
+  padding:16px 16px 14px;
+  border:1px solid rgba(92,114,130,.28);
+  background:var(--tint);
+  border-radius:var(--radius);
+}
+.next-now .lbl{color:var(--accent);margin:0 0 6px}
+.next-now strong{
+  display:block;
+  font-family:var(--font);
+  font-weight:500;
+  font-size:clamp(1.35rem, 4vw, 1.85rem);
+  letter-spacing:-.03em;
+  text-transform:none;
+  line-height:1.15;
+  color:var(--heading);
+  margin:0 0 8px;
+}
+.next-now p{margin:0;color:var(--body)}
+html.stage-lock[data-open-stage="consult"] .consult-flow{
+  display:grid;
+  list-style:none;
+  padding:0;
+  margin:8px 0 4px;
+  gap:12px;
+}
+.consult-flow li{
+  margin:0;
+  padding:16px 14px 14px;
+  border:1px solid var(--line);
+  background:var(--alt);
+  border-radius:14px;
+  display:grid;
+  grid-template-columns:44px 1fr;
+  gap:12px 14px;
+  align-items:start;
+}
+.consult-flow .flow-mark{
+  grid-row:1 / span 3;
+  width:44px;height:44px;
+  border-radius:50%;
+  border:1px solid var(--accent);
+  color:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  background:var(--white);
+}
+.consult-flow .flow-mark svg{width:22px;height:22px}
+.consult-flow .flow-tag{
+  grid-column:2;
+  font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+  color:var(--muted);margin:2px 0 0;
+}
+.consult-flow strong{
+  grid-column:2;
+  display:block;font-weight:600;margin:0;color:var(--heading);
+}
+.consult-flow .flow-copy{
+  grid-column:2;
+  display:block;color:var(--body);font-size:.97rem;margin:0;
+}
+.consult-flow li.now{
+  border-color:var(--accent);
+  background:var(--white);
+  box-shadow:var(--card-shadow);
+}
+.consult-flow li.now .flow-mark{background:var(--tint)}
+.consult-flow li.done{opacity:.88}
+@media (min-width:800px){
+  html.stage-lock[data-open-stage="consult"] .consult-flow{
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+  }
+  .consult-flow li{
+    grid-template-columns:1fr;
+    text-align:center;
+    padding:20px 14px 18px;
+    position:relative;
+  }
+  .consult-flow .flow-mark{
+    grid-row:auto;
+    margin:0 auto 8px;
+  }
+  .consult-flow .flow-tag,
+  .consult-flow strong,
+  .consult-flow .flow-copy{grid-column:auto}
+  .consult-flow li:not(:last-child)::after{
+    content:"";
+    position:absolute;
+    top:41px;right:-16px;width:16px;height:1px;
+    background:var(--line);
+    z-index:1;
+  }
+}
+html.stage-lock[data-open-stage="consult"] .ortho-span{
+  margin:16px 0 12px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+}
+html.stage-lock[data-open-stage="consult"] .ortho-span .cell{
+  text-align:center;
+  padding:18px 12px 16px;
+}
+html.stage-lock[data-open-stage="consult"] .ortho-span .num{font-size:2.8rem}
+
 html.stage-lock[data-open-stage="date"] .hero,
 html.stage-lock[data-open-stage="recovery"] .hero,
 html.stage-lock[data-open-stage="date"] .overview,
