@@ -1,0 +1,126 @@
+/* Day of surgery morning reminders. Matches the jaw-surgery-journey restyle. */
+body.dos-page{
+  padding-bottom:calc(76px + env(safe-area-inset-bottom));
+}
+body.dos-page .hero .photo-bleed{
+  min-height:0;
+  align-items:flex-end;
+  padding:28px 0 56px;
+}
+body.dos-page h1{
+  font-size:clamp(2rem, 8vw, 3.1rem);
+}
+body.dos-page .hero-card{
+  padding:22px 22px 20px;
+}
+body.dos-page .lede{
+  margin-top:12px;
+  padding-top:12px;
+}
+
+.dos-panel{
+  margin:-36px auto 20px;
+  width:min(720px, calc(100% - 32px));
+  position:relative;z-index:2;
+  padding:clamp(20px, 4vw, 32px);
+}
+.dos-panel h2{margin:0 0 16px}
+
+.dos-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.dos-list li{margin:0 0 10px}
+.dos-list li:last-child{margin-bottom:0}
+
+.dos-list label{
+  display:grid;
+  grid-template-columns:40px 1fr;
+  gap:14px;
+  align-items:flex-start;
+  min-height:56px;
+  padding:16px 14px;
+  background:var(--alt);
+  border-radius:14px;
+  cursor:pointer;
+}
+.dos-list input{
+  position:absolute;
+  width:1px;height:1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+}
+.dos-list .mark{
+  width:40px;height:40px;
+  border-radius:50%;
+  border:1.5px solid var(--accent);
+  display:grid;place-items:center;
+  color:var(--accent);
+  background:var(--white);
+  flex:0 0 40px;
+}
+.dos-list .mark .n{
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:.04em;
+  line-height:1;
+}
+.dos-list .copy{
+  padding-top:8px;
+  color:var(--heading);
+  font-size:1.05rem;
+  line-height:1.45;
+  font-weight:500;
+}
+.dos-list input:checked + .mark{
+  background:var(--accent);
+  color:#fff;
+}
+.dos-list input:checked + .mark .n{
+  font-size:0;
+}
+.dos-list input:checked + .mark .n::after{
+  content:"";
+  display:block;
+  width:10px;height:16px;
+  border-right:2.5px solid #fff;
+  border-bottom:2.5px solid #fff;
+  transform:rotate(40deg);
+  margin-top:-4px;
+}
+.dos-list input:focus-visible + .mark{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+
+.dos-page .stage-band.layout-split{margin-top:8px}
+.dos-page .horizon{padding-bottom:12px}
+.dos-page .related + .related{margin-top:8px}
+
+.dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  display:grid;grid-template-columns:1fr 1fr;
+  background:var(--white);
+  border-top:1px solid var(--line);
+  box-shadow:0 -8px 28px rgba(43,47,51,.08);
+  padding:0 0 env(safe-area-inset-bottom);
+}
+.dock a{
+  display:flex;align-items:center;justify-content:center;
+  min-height:52px;padding:12px 8px;
+  text-decoration:none;
+  font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
+  color:var(--accent);
+}
+.dock a + a{border-left:1px solid var(--line);background:var(--accent);color:#fff}
+
+@media (min-width:800px){
+  body.dos-page{padding-bottom:env(safe-area-inset-bottom)}
+  .dock{display:none}
+}
+
+@media print{
+  body.dos-page{padding-bottom:0}
+  .dock{display:none!important}
+}

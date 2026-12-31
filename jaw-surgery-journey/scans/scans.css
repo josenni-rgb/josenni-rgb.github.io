@@ -1,0 +1,107 @@
+/* What to expect: Scans. Matches the calm jaw-surgery-journey restyle. */
+body.scans-page{
+  padding-bottom:calc(76px + env(safe-area-inset-bottom));
+}
+body.scans-page .hero .photo-bleed{
+  min-height:min(92vh, 980px);
+  align-items:flex-start;
+  padding-bottom:96px;
+}
+html[data-audience="patient"] .for-helper,
+html:not([data-audience="helper"]) .for-helper{display:none}
+html[data-audience="helper"] .for-patient{display:none}
+
+.role-toggle{
+  display:flex;gap:0;margin:16px 0 18px;
+  border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  width:fit-content;max-width:100%;
+}
+.role-toggle button{
+  appearance:none;margin:0;border:0;background:transparent;
+  min-height:44px;padding:10px 18px;cursor:pointer;
+  font:inherit;font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
+  color:var(--muted);
+}
+.role-toggle button[aria-pressed="true"]{
+  background:var(--accent);color:#fff;
+}
+.audience-h{
+  font-family:var(--font);font-weight:500;
+  font-size:clamp(1.35rem, 4vw, 1.85rem);
+  letter-spacing:-.04em;line-height:1.15;
+  margin:0 0 10px;color:var(--heading);
+}
+.hero-card .lede{margin-top:8px;padding-top:12px}
+
+.scans-panel{
+  margin:-56px auto 0;
+  width:min(720px, calc(100% - 32px));
+  position:relative;z-index:2;
+}
+.scans-panel h2{
+  margin-top:28px;
+}
+.scans-panel h2:first-of-type{margin-top:8px}
+.before-list{margin:0 0 14px;padding-left:1.2em}
+.before-list li{margin:10px 0}
+
+.chips{
+  list-style:none;display:flex;flex-wrap:wrap;gap:8px;
+  margin:18px 0 0;padding:0;
+}
+.chips li{
+  margin:0;padding:8px 12px;
+  background:var(--tint);color:var(--accent);
+  font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
+  border-radius:999px;line-height:1.3;
+}
+
+.after-band{
+  background:var(--tint);
+  padding:clamp(40px, 6vw, 80px) 0;
+}
+.after-scans{
+  width:min(720px, 100%);
+  margin:0 auto;
+  padding:clamp(32px, 4vw, 48px);
+  background:var(--white);
+  box-shadow:0 16px 48px rgba(43,47,51,.16), 0 2px 8px rgba(43,47,51,.08);
+  border-top:4px solid var(--accent);
+}
+.after-scans h2{
+  font-size:clamp(2rem, 6vw, 3rem);
+  margin:0 0 14px;
+}
+.after-scans p:last-child{margin-bottom:0}
+
+.scans-page .stage-band.layout-split{
+  margin-top:0;
+}
+.scans-page .horizon{padding-bottom:12px}
+
+.dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  display:grid;grid-template-columns:1fr 1fr;
+  background:var(--white);
+  border-top:1px solid var(--line);
+  box-shadow:0 -8px 28px rgba(43,47,51,.08);
+  padding:0 0 env(safe-area-inset-bottom);
+}
+.dock a{
+  display:flex;align-items:center;justify-content:center;
+  min-height:52px;padding:12px 8px;
+  text-decoration:none;
+  font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
+  color:var(--accent);
+}
+.dock a + a{border-left:1px solid var(--line);background:var(--accent);color:#fff}
+
+@media (min-width:800px){
+  body.scans-page{padding-bottom:env(safe-area-inset-bottom)}
+  .dock{display:none}
+}
+
+@media print{
+  body.scans-page{padding-bottom:0}
+  .dock,.role-toggle{display:none!important}
+}
