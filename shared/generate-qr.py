@@ -45,6 +45,7 @@ def save(url: str, dest_stem: Path) -> None:
 
 EXTRA = [
     (f"{BASE}/jaw-surgery-journey/fluids/", ROOT / "jaw-surgery-journey" / "qr" / "fluids"),
+    (f"{BASE}/jaw-surgery-journey/after-consult/", ROOT / "jaw-surgery-journey" / "after-consult" / "qr"),
 ]
 
 
